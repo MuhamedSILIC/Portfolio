@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhamed Silic, data analyst BI : rapport de compétences</title>
+<meta name="description" content="Portfolio de Muhamed Silic, data analyst orienté BI : onze projets d'analyse de données présentés comme un rapport interactif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Voix : rapport Power BI sobre. Idée : le portfolio est un rapport de compétences filtrable.
+   Image : camembert des projets + matrice compétences × projets. Couleurs : canevas gris, visuels blancs, pétrole + corail.
+   Mise en page : en-tête sombre, segments, cartes KPI, visuels en grille, onglets de pages en bas. */
+:root{
+  --canvas:#E8EBEF; --card:#FFFFFF; --line:#D5DAE1; --line-2:#E6E9EE; --ink:#1E242B; --muted:#5D6773;
+  --head:#252A31; --teal:#0F7173; --teal-2:#4FA3A5; --teal-3:#A6D3D4; --teal-4:#DCEEEE; --coral:#E4572E; --coral-2:#FBE3DA; --off:#F0F2F5;
+  --font:Manrope, "Segoe UI", Arial, sans-serif; --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 var(--font);font-variant-numeric:tabular-nums;padding-bottom:64px;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;left:-9999px}
+
+/* en-tête */
+.top{background:var(--head);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.top .sub{color:#C3CAD3;font-size:15px}
+.top .id{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.top .right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .upd{font-size:13px;color:#C3CAD3}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--ink)}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.coral:hover{background:#C9461F}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.teal:hover{background:#0A5254}
+.btn[disabled]{opacity:.4;cursor:default}
+
+/* pages */
+.page{display:none;padding-top:20px}
+.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.vis{padding:16px 18px}
+.vis-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.vis-h h2,.vis-h h3{margin:0;font-size:15px;font-weight:700}
+.vis-h span{font-size:13px;color:var(--muted)}
+
+/* segments */
+.slicers{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.slicer{display:flex;flex-direction:column;padding:6px 12px;min-width:200px}
+.slicer span{font-size:12px;color:var(--muted)}
+.slicer select{border:0;background:transparent;font-size:15px;font-weight:700;padding:2px 0;cursor:pointer}
+.clear{align-self:center;background:none;border:0;color:var(--teal);font-weight:700;cursor:pointer;text-decoration:underline;padding:8px 4px;font-size:14px}
+.clear[hidden]{display:none}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.kpi{padding:16px 18px}
+.kpi strong{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.kpi span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+
+.row2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;margin-top:12px}
+
+/* camembert */
+.pie-box{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:center}
+.pie{width:100%;height:auto;overflow:visible}
+.slice{cursor:pointer;transform-box:view-box;transform-origin:0 0;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),opacity .2s;outline:none}
+.slice path{stroke:#fff;stroke-width:3;transition:fill .2s}
+.slice text{font-weight:800;font-size:19px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.slice.hot{transform:translate(var(--dx),var(--dy)) scale(1.07)}
+.slice.hot path{fill:var(--coral)}
+.slice.hot text{fill:#fff}
+.pie.hovering .slice:not(.hot){opacity:.5}
+.slice:focus-visible path{stroke:var(--ink);stroke-width:4}
+.tip{background:var(--head);color:#fff;border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.45;min-height:150px}
+.tip .k{color:#C3CAD3}
+.tip .t{font-weight:700;font-size:15px;margin:2px 0 8px;line-height:1.25}
+.tip .r{display:flex;justify-content:space-between;gap:8px}
+.tip .r strong{white-space:nowrap}
+
+/* matrice */
+.mx-scroll{overflow-x:auto}
+.mx{min-width:560px}
+.mx-row{display:grid;grid-template-columns:170px repeat(var(--n),minmax(18px,1fr));gap:3px;margin-top:3px;align-items:center}
+.mx-head{font-size:12px;font-weight:800;text-align:center;color:var(--muted)}
+.mx-head button{background:none;border:0;padding:2px 0;cursor:pointer;font-weight:800;color:inherit;width:100%}
+.mx-head button:hover{color:var(--teal)}
+.mx-lab{background:none;border:0;text-align:left;font-size:13px;padding:1px 4px;margin-left:-4px;border-radius:3px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-lab:hover{background:var(--teal-4)}
+.mx-lab.sel{background:var(--teal);color:#fff}
+.cell{height:16px;border-radius:2px;background:var(--off);transition:background .15s,opacity .15s}
+.cell.on{background:var(--teal)}
+.mx.hl-col .cell:not(.col-hot){opacity:.35}
+.cell.col-hot.on{background:var(--coral)}
+.mx-head.col-hot{color:var(--coral)}
+.cell.dim{opacity:.25}
+.mx-head.dim{opacity:.35}
+
+/* tableau */
+.tbl-scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;min-width:900px;font-size:14px}
+.tbl th{text-align:left;font-size:13px;font-weight:800;padding:12px 14px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.tbl th button{background:none;border:0;padding:0;font-weight:800;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tbl th .arr{font-size:11px;color:var(--muted);width:10px}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl tr.r{cursor:pointer}
+.tbl tr.r:hover td,.tbl tr.r.hot td{background:#FDF3EF}
+.tbl .n{font-weight:800;color:var(--teal);font-size:16px}
+.tbl .ti{font-weight:700}
+.tbl .num{text-align:right;font-weight:800;white-space:nowrap;max-width:210px}
+.dbar{display:flex;align-items:center;gap:8px}
+.dbar i{display:block;height:12px;background:var(--teal-2);border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;padding:1px 8px;border-radius:10px;background:var(--teal-4);color:var(--teal);font-weight:700;white-space:nowrap}
+.tbl-foot{padding:10px 14px;font-size:13px;color:var(--muted)}
+.empty{padding:40px 18px;text-align:center;color:var(--muted)}
+
+/* onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#F7F8FA;border-top:1px solid #C9CFD7}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:14px 18px 11px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);background:#fff;border-bottom-color:var(--coral)}
+
+/* détail */
+.crumb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.d-head{padding:24px 26px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.d-num{font-size:60px;font-weight:800;line-height:.9;color:var(--coral)}
+.d-meta{color:var(--muted);font-size:14px}
+.d-title:focus{outline:none}.d-title{margin:6px 0 0;font-size:clamp(28px,3.4vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.d-q{margin:18px 0 0;font-size:19px;line-height:1.45;max-width:62ch;border-left:4px solid var(--coral);padding-left:16px}
+.d-sum{margin:14px 0 0;max-width:72ch;color:#36404B;font-size:16px}
+.d-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;margin-top:12px}
+.d-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;padding:8px 0;border-bottom:1px solid var(--line-2)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);font-weight:800;color:var(--teal)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);min-height:34px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--head);color:#fff}
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:minmax(110px,200px) 1fr 78px;gap:12px;align-items:center;font-size:14px}
+.bar-row .val{text-align:right;font-weight:800}
+.track{height:20px;display:flex;position:relative}
+.fill{height:100%;background:var(--teal);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.fill.hl{background:var(--coral)}
+.fill.max{position:absolute;left:0;top:0;background:var(--off)}
+.fill.got{position:relative}
+.diverge .track{background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+.diverge .half{flex:1;display:flex}.diverge .half.neg{justify-content:flex-end}
+.fill.neg{background:#8C9BA3}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.code{background:#1B2026;color:#E6EBF0;border-radius:4px;overflow:hidden}
+.code+.code{margin-top:12px}
+.code header{padding:9px 14px;font-size:13px;color:#B9C2CC;border-bottom:1px solid #2E353E}
+.code pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.6 var(--mono)}
+.code .res{padding:9px 14px 12px;border-top:1px solid #2E353E;font-size:13px;color:#F6C9B9}
+.kw{color:#7FD1C8}.str{color:#F3D98C}.nb{color:#F6A98C}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gallery figure{margin:0}
+.gallery button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in;aspect-ratio:16/10;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:contain}
+.gallery.tall button{aspect-ratio:4/5}.gallery.tall img{object-fit:cover;object-position:top}
+.gallery figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.files{width:100%;border-collapse:collapse;font-size:14px}
+.files td{padding:10px 8px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.files tr:last-child td{border-bottom:0}
+.ext{display:inline-block;min-width:52px;text-align:center;font-size:11px;font-weight:800;padding:4px 6px;border-radius:3px;background:var(--off);color:var(--muted)}
+.ext.ipynb,.ext.py{background:#FFF1CC;color:#6E5200}.ext.pdf{background:#FBE3DA;color:#8A2E14}.ext.pbix{background:#FFF1CC;color:#6E5200}.ext.xlsx,.ext.csv{background:#DDF0E4;color:#1D6238}.ext.knwf{background:#FFEBD6;color:#7C4300}.ext.pptx{background:#FBE3DA;color:#8A2E14}
+.fn{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.files .act{text-align:right;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* pages expérience */
+.c-head{padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.c-org{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:4px 0 0}
+.c-role{font-size:18px;font-weight:700;color:var(--teal);margin:6px 0 0}
+.c-sum{margin:14px 0 0;max-width:70ch;font-size:16px;color:#36404B}
+.c-dates{text-align:right;color:var(--muted);font-size:14px;white-space:nowrap}
+.c-dates strong{display:block;color:var(--ink);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;counter-reset:f}
+.step{position:relative;background:var(--teal-4);border-radius:4px;padding:14px 14px 16px;border-top:4px solid var(--teal)}
+.step:last-child{background:var(--coral-2);border-top-color:var(--coral)}
+.step b{display:block;font-size:15px}
+.step span{display:block;font-size:13px;color:#36404B;margin-top:4px;line-height:1.4}
+.step:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:2px;background:var(--ink)}
+.step:not(:last-child)::before{content:"";position:absolute;right:-23px;top:calc(50% - 5px);border:6px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mission{padding:18px}
+.mission h3{margin:0 0 6px;font-size:16px}
+.mission p{margin:0;font-size:14px;color:#36404B}
+.pending{padding:26px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:4px;background:#FAFBFC}
+@media (max-width:980px){.flow{grid-template-columns:1fr;gap:22px}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;width:2px;height:12px}.step:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-23px;border:6px solid transparent;border-top:7px solid var(--ink);border-bottom:0}.missions{grid-template-columns:1fr}.c-head{grid-template-columns:1fr}.c-dates{text-align:left}}
+
+/* accueil */
+.home-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.hero-main{padding:36px 34px}
+.hero-main h2{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.025em;text-wrap:balance;max-width:20ch}
+.hero-main .who{font-size:15px;color:var(--muted);margin:0 0 14px}
+.hero-main p.lead{margin:20px 0 0;font-size:17px;line-height:1.6;color:#36404B;max-width:62ch}
+.hero-main p.lead2{margin:10px 0 0;font-size:16px;color:#36404B;max-width:62ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.facts{padding:26px;background:var(--head);color:#fff;border-color:var(--head);display:flex;flex-direction:column;gap:0}
+.facts h3{margin:0 0 6px;font-size:15px;color:#C3CAD3;font-weight:700}
+.fact{padding:12px 0;border-bottom:1px solid #3A414B}
+.fact:last-child{border-bottom:0}
+.fact span{display:block;font-size:13px;color:#C3CAD3}
+.fact strong{display:block;font-size:19px;font-weight:800;margin-top:2px}
+.fact.hl strong{color:#FFB59E}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.door{padding:22px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--teal)}
+.door h3{margin:0;font-size:20px;font-weight:800}
+.door p{margin:0;color:#36404B;font-size:15px;flex:1}
+.door .btn{align-self:flex-start}
+.stackrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.stackrow .card{padding:16px 18px}
+.stackrow span{display:block;font-size:13px;color:var(--muted)}
+.stackrow strong{display:block;font-size:15px;margin-top:4px}
+@media (max-width:980px){.home-hero,.doors,.stackrow{grid-template-columns:1fr}.hero-main{padding:26px 22px}}
+
+/* à propos */
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px}
+.about h2{margin:0 0 10px;font-size:28px;font-weight:800;letter-spacing:-.01em}
+.about p{margin:0 0 12px;max-width:66ch}
+.about ul{margin:0;padding-left:18px}
+.about li{margin:4px 0}
+.contact a{display:block;font-weight:700;padding:8px 0;border-bottom:1px solid var(--line-2);text-decoration:none}
+
+/* visionneuse */
+dialog.lb{border:0;padding:0;background:transparent;width:96vw;height:94vh;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(20,24,29,.9)}
+.lb-in{display:grid;grid-template-rows:1fr auto;height:100%;gap:12px}
+.lb-img{display:flex;align-items:center;justify-content:center;min-height:0}
+.lb-img img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:4px}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#E6EBF0;flex-wrap:wrap}
+.lb-bar .btn{background:transparent;color:#fff;border-color:#58626E}
+
+@media (max-width:980px){
+  .row2,.d-grid,.about{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .pie-box{grid-template-columns:1fr}
+  .slicer{min-width:0;flex:1 1 100%}
+  .d-head{grid-template-columns:1fr}
+  .d-kpis{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:96px 1fr 62px;font-size:13px}
+  .top .upd{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="id"><h1>Muhamed Silic</h1><span class="sub">Rapport de compétences, data analyst orienté BI</span></div>
+    <div class="right"><span class="upd" id="upd"></span><a class="btn coral" href="#apropos" data-go="apropos">Me contacter</a></div>
+  </div>
+</header>
+
+<main>
+<section class="page wrap" id="pg-home" aria-labelledby="home-title"></section>
+<section class="page wrap" id="pg-xp" aria-labelledby="xp-title"></section>
+<section class="page wrap" id="pg-ss" aria-labelledby="ss-title"></section>
+<!-- Vue d'ensemble -->
+<section class="page wrap" id="pg-overview" aria-labelledby="t-overview">
+  <h2 class="sr" id="t-overview">Vue d'ensemble</h2>
+  <div class="slicers">
+    <label class="card slicer"><span>Outil</span><select id="f-outil"></select></label>
+    <label class="card slicer"><span>Méthode</span><select id="f-methode"></select></label>
+    <button class="clear" id="f-clear" type="button" hidden>Effacer les filtres</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="row2">
+    <div class="card vis">
+      <div class="vis-h"><h3>Projets, à la taille des compétences mobilisées</h3><span>Survolez une part, cliquez pour le détail</span></div>
+      <div class="pie-box">
+        <svg class="pie" id="pie" viewBox="-232 -232 464 464" role="group" aria-label="Camembert des projets"></svg>
+        <div class="tip" id="tip" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="card vis">
+      <div class="vis-h"><h3>Matrice compétences par projet</h3><span>Cliquez une compétence pour filtrer</span></div>
+      <div class="mx-scroll"><div class="mx" id="mx"></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="tbl-scroll"><table class="tbl" id="tbl"><caption class="sr">Tous les projets</caption><thead></thead><tbody></tbody></table></div>
+    <div class="tbl-foot" id="tbl-foot"></div>
+  </div>
+</section>
+
+<!-- Détail -->
+<section class="page wrap" id="pg-detail" aria-labelledby="d-title"></section>
+
+<!-- À propos -->
+<section class="page wrap" id="pg-apropos" aria-labelledby="t-about">
+  <div class="about">
+    <div class="card vis" style="padding:26px">
+      <h2 id="t-about">À propos</h2>
+      <p id="about-intro"></p>
+      <p>Je travaille de la question métier jusqu'à la recommandation : cadrage, préparation et contrôle des données, modélisation, visualisation, puis restitution devant les personnes qui décident.</p>
+      <h3 style="font-size:16px;margin:20px 0 8px">Expérience</h3>
+      <ul>
+        <li><a href="#experience" data-go="xp">Data analyst BI en alternance chez Deliverup</a>, de février 2025 à février 2027.</li>
+        <li><a href="#shadowstats" data-go="ss">Cofondateur de ShadowStats</a>, analyse de la performance sportive par GPS.</li>
+      </ul>
+      <h3 style="font-size:16px;margin:20px 0 8px">Formation</h3>
+      <ul>
+        <li>Master Data Analyst, OpenClassrooms, titre RNCP niveau 7, 2025 à 2026.</li>
+        <li>Licence de psychologie, Besançon, 2019.</li>
+      </ul>
+      <h3 style="font-size:16px;margin:20px 0 8px">Langues</h3>
+      <p>Français et serbe (langues maternelles), anglais courant (C1).</p>
+    </div>
+    <div class="card vis contact" style="padding:26px">
+      <h3 style="font-size:20px;margin:0 0 8px">Contact</h3>
+      <p style="margin:0 0 12px;color:var(--muted)">Disponible à partir de février 2027 pour un poste de développeur BI ou de data analyst, en France ou en Suisse romande.</p>
+      <div id="links"></div>
+      <h3 style="font-size:16px;margin:24px 0 8px">Lire ce rapport</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px">Les segments filtrent tous les visuels de la vue d'ensemble. Un clic sur une part, une colonne de la matrice ou une ligne du tableau ouvre la page de détail du projet.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Pages du rapport">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-go="home" id="tab-home">Accueil</button>
+    <button class="tab" role="tab" data-go="xp" id="tab-xp">Expérience</button>
+    <button class="tab" role="tab" data-go="ss" id="tab-ss">ShadowStats</button>
+    <button class="tab" role="tab" data-go="overview" id="tab-overview">Projets de formation</button>
+    <button class="tab" role="tab" data-go="detail" id="tab-detail">Détail du projet</button>
+    <button class="tab" role="tab" data-go="apropos" id="tab-apropos">À propos</button>
+  </div>
+</nav>
+
+<dialog class="lb" id="lb" aria-label="Visuel agrandi">
+  <div class="lb-in">
+    <div class="lb-img"><img id="lb-img" alt=""></div>
+    <div class="lb-bar"><span id="lb-cap"></span><span style="display:flex;gap:8px"><button class="btn" id="lb-prev" type="button">Précédent</button><button class="btn" id="lb-next" type="button">Suivant</button><button class="btn" id="lb-close" type="button">Fermer</button></span></div>
+  </div>
+</dialog>
+
+<script id="data" type="application/json">{"profile": {"name": "Muhamed Silic", "role": "Data analyst", "intro": "Onze projets réalisés pendant le Master Data Analyst d'OpenClassrooms (titre RNCP niveau 7), de mars 2025 à novembre 2026, en parallèle d'une alternance chez Deliverup à Dijon.", "github": "", "linkedin": "https://www.linkedin.com/in/muhamed-silic-674240175/", "email": "silic.muhamed@gmail.com"}, "tech": [{"id": "python", "label": "Python", "group": "Outils"}, {"id": "pandas", "label": "pandas", "group": "Outils"}, {"id": "viz", "label": "Matplotlib, Seaborn, Plotly", "group": "Outils"}, {"id": "sklearn", "label": "scikit-learn", "group": "Outils"}, {"id": "scipy", "label": "SciPy, statsmodels", "group": "Outils"}, {"id": "sql", "label": "SQL (PostgreSQL)", "group": "Outils"}, {"id": "powerbi", "label": "Power BI", "group": "Outils"}, {"id": "dax", "label": "DAX, Power Query", "group": "Outils"}, {"id": "knime", "label": "KNIME", "group": "Outils"}, {"id": "tableur", "label": "Tableur", "group": "Outils"}, {"id": "model", "label": "Modélisation de données", "group": "Méthodes"}, {"id": "clean", "label": "Nettoyage et qualité", "group": "Méthodes"}, {"id": "stats", "label": "Statistiques et tests", "group": "Méthodes"}, {"id": "ml", "label": "Machine learning", "group": "Méthodes"}, {"id": "rgpd", "label": "RGPD", "group": "Méthodes"}], "projects": [{"id": "p2", "num": 2, "folder": "P02-analyse-ventes-ecommerce", "date": "Mars 2025", "title": "Analyse des ventes d'un e-commerce", "client": "LGM, site marchand en pleine transition d'offre", "tech": ["tableur", "clean"], "question": "Le chiffre d'affaires recule depuis l'arrêt du high-tech : est-ce un problème de trafic, de conversion ou d'offre ?", "summary": "Rapport mensuel de performance construit dans un tableur : tableaux croisés dynamiques, graphiques et lecture business. L'analyse montre que le trafic progresse bien plus vite que les ventes : le frein se situe dans le parcours d'achat, pas dans l'audience.", "steps": ["Consolidation des ventes par catégorie et par mois", "Tableaux croisés dynamiques par client et par catégorie", "Analyse du taux de conversion et du lien visites / ventes", "Lecture du temps passé sur le site face au montant du panier", "Recommandations orientées expérience utilisateur"], "kpis": [{"v": "204,7 k€", "l": "de CA affilié analysé sur 6 mois"}, {"v": "×1,8", "l": "croissance mensuelle du CA alimentaire"}, {"v": "83 € / 33 €", "l": "panier moyen, sessions longues contre courtes"}], "chart": {"title": "CA mensuel des clients affiliés par catégorie (€)", "type": "stack", "unit": "€", "rows": ["Sept.", "Oct.", "Nov.", "Déc.", "Janv.", "Févr."], "series": [{"name": "Nourriture", "values": [13855, 16052, 16797, 17582, 18216, 24899]}, {"name": "Biens de conso.", "values": [10543, 11458, 13520, 14023, 14983, 14764]}, {"name": "High-tech", "values": [3002, 3769, 4230, 4341, 2713, 0]}], "modes": ["Montants", "Parts"]}, "images": [{"f": "ca-categories.webp", "cap": "Répartition du chiffre d'affaires par catégorie : le high-tech disparaît au profit de l'alimentaire."}, {"f": "ventes-visites.webp", "cap": "Les visites décollent, les ventes suivent à peine."}, {"f": "conversion.webp", "cap": "Taux de conversion en baisse continue."}, {"f": "temps-panier.webp", "cap": "Plus la session est longue, plus le panier est élevé."}], "deliverables": [{"f": "SILIC_Muhamed_1_Rapport_Mensuel.pdf", "l": "Rapport mensuel de performance"}, {"f": "SILIC_Muhamed_2_clients_affilies_032025.xlsx", "l": "Classeur d'analyse (TCD et graphiques)"}]}, {"id": "p3", "num": 3, "folder": "P03-base-de-donnees-sql-assurance", "date": "Avril 2025", "title": "Base de données et requêtes SQL pour un assureur", "client": "Assureur habitation souhaitant mieux connaître son marché", "tech": ["sql", "model", "clean"], "question": "Comment structurer les contrats et le référentiel géographique pour répondre rapidement aux questions du métier ?", "summary": "Conception d'une base PostgreSQL de bout en bout : dictionnaire de données, schéma relationnel, script de création avec contraintes d'intégrité, import contrôlé puis douze requêtes d'analyse sur les cotisations, les surfaces et la répartition géographique des contrats.", "steps": ["Exploration des deux jeux de données et dictionnaire des données", "Schéma relationnel corrigé sous dbdiagram.io", "Script SQL de création (clés primaires, clé étrangère, ON DELETE CASCADE)", "Nettoyage et import, contrôle du nombre de lignes", "Douze requêtes d'analyse documentées avec leurs résultats"], "kpis": [{"v": "30 335", "l": "contrats chargés"}, {"v": "38 916", "l": "communes après nettoyage"}, {"v": "12", "l": "requêtes d'analyse"}], "code": [{"title": "Top 10 des départements par cotisation moyenne", "sql": "SELECT c.dep_code,\n       ROUND(AVG(ct.prix_cotisation_mensuel), 2) AS moyenne_cotisation\nFROM Contrat ct\nJOIN Commune c ON ct.code_dep_code_co = c.code_dep_code_co\nGROUP BY c.dep_code\nORDER BY moyenne_cotisation DESC\nLIMIT 10;", "result": "Paris (75) arrive en tête avec 36,40 € de cotisation mensuelle moyenne."}], "images": [{"f": "schema.webp", "cap": "Schéma relationnel : communes et contrats reliés par une clé étrangère."}, {"f": "dictionnaire.webp", "cap": "Extrait du dictionnaire des données."}, {"f": "requetes.webp", "cap": "Requêtes et résultats dans pgAdmin 4."}], "deliverables": [{"f": "Silic_Muhamed_1_Document_Technique_042025.pdf", "l": "Document technique (dictionnaire, schéma, script SQL)"}, {"f": "Silic_Muhamed_2_Liste_Analyses_042025.pdf", "l": "Liste des requêtes et résultats"}, {"f": "Silic_Muhamed_3_Methodologie_042025.pdf", "l": "Présentation méthodologique"}]}, {"id": "p4", "num": 4, "folder": "P04-etude-sante-publique-fao", "date": "Mai 2025", "title": "Étude de santé publique sur la sous-nutrition", "client": "FAO, étude sur l'alimentation mondiale de 2013 à 2017", "tech": ["python", "pandas", "viz", "clean", "rgpd"], "question": "La faim dans le monde est-elle un problème de quantité de nourriture ou de répartition ?", "summary": "Fusion de quatre jeux de données FAO (population, sous-nutrition, aide et disponibilités alimentaires) en Python. Les disponibilités de 2017 auraient suffi à nourrir 9,3 milliards de personnes : la sous-nutrition relève de la répartition, de la pauvreté et des choix d'usage, comme le montre le cas du manioc thaïlandais.", "steps": ["Fusion des fichiers par pays et par année, harmonisation des unités", "Proportion de personnes sous-alimentées en 2017", "Nombre théorique de personnes nourrissables (toutes denrées, puis végétaux seuls)", "Répartition des usages de la disponibilité intérieure", "Classements par pays et focus sur la Thaïlande"], "kpis": [{"v": "536,7 M", "l": "personnes sous-alimentées en 2017 (7,1 %)"}, {"v": "9,3 Md", "l": "personnes nourrissables en théorie"}, {"v": "83 %", "l": "du manioc thaïlandais exporté"}], "chart": {"title": "Usage de la disponibilité intérieure mondiale en 2017 (%)", "type": "bars", "unit": "%", "rows": ["Alimentation humaine", "Traitement industriel", "Alimentation animale", "Autres usages", "Pertes", "Semences"], "series": [{"name": "Part", "values": [49.5, 22.4, 13.2, 8.8, 4.6, 1.6]}]}, "images": [{"f": "dispo-interieure.webp", "cap": "Moins de la moitié de la disponibilité intérieure va à l'alimentation humaine."}, {"f": "cereales.webp", "cap": "Usage des principales céréales entre alimentation humaine et animale."}, {"f": "aide-alimentaire.webp", "cap": "Évolution de l'aide alimentaire pour les cinq premiers bénéficiaires."}, {"f": "top10-sous-nutrition.webp", "cap": "Les dix pays les plus touchés par la sous-nutrition en 2017."}], "deliverables": [{"f": "Silic_Muhamed_1_notebook_052025.ipynb", "l": "Notebook d'analyse"}, {"f": "Silic_Muhamed_2_notebook-pdf_052025.pdf", "l": "Notebook au format PDF"}, {"f": "Silic_Muhamed_3_presentation_052025.pdf", "l": "Présentation (PDF)"}, {"f": "Silic_Muhamed_3_presentation_052025.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p5", "num": 5, "folder": "P05-base-de-donnees-immobiliere", "date": "Juillet 2025", "title": "Base de données immobilière", "client": "Laplace Immo, projet DATA Immo", "tech": ["sql", "model", "rgpd"], "question": "Comment exploiter les ventes immobilières de 2020 pour aider les agences régionales à conseiller leurs clients ?", "summary": "Création d'une base PostgreSQL normalisée à partir de trois sources (valeurs foncières, communes, référentiel géographique), puis douze requêtes sur le marché du premier semestre 2020 : volumes de ventes, prix au mètre carré par territoire et par taille de bien, communes les plus actives.", "steps": ["Dictionnaire de données avec règles de gestion", "Schéma relationnel normalisé à cinq tables", "Création de la base et chargement des données", "Point de conformité RGPD", "Douze requêtes métier (agrégats, FILTER, fenêtres, classements)"], "kpis": [{"v": "31 378", "l": "appartements vendus au 1er semestre 2020"}, {"v": "3 745 €", "l": "prix moyen du m² d'une maison en Île-de-France"}, {"v": "−12,4 %", "l": "prix au m² d'un 3 pièces par rapport à un 2 pièces"}], "chart": {"title": "Prix moyen au m² des appartements selon la taille (€)", "type": "bars", "unit": "€", "rows": ["2 pièces", "3 pièces"], "series": [{"name": "Prix au m²", "values": [4909, 4300]}]}, "code": [{"title": "Évolution des ventes entre le T1 et le T2 2020", "sql": "SELECT\n  COUNT(*) FILTER (WHERE date_mutation BETWEEN '2020-01-01' AND '2020-03-31') AS ventes_t1,\n  COUNT(*) FILTER (WHERE date_mutation BETWEEN '2020-04-01' AND '2020-06-30') AS ventes_t2,\n  ROUND((\n    COUNT(*) FILTER (WHERE date_mutation BETWEEN '2020-04-01' AND '2020-06-30')\n  - COUNT(*) FILTER (WHERE date_mutation BETWEEN '2020-01-01' AND '2020-03-31')\n  ) * 100.0 / NULLIF(\n    COUNT(*) FILTER (WHERE date_mutation BETWEEN '2020-01-01' AND '2020-03-31'), 0), 2\n  ) AS taux_evolution_pourcent\nFROM public.mutation;", "result": "16 776 ventes au T1, 17 393 au T2, soit +3,68 %."}, {"title": "Prix moyen du m² d'une maison en Île-de-France", "sql": "SELECT ROUND(AVG(m.valeur_fonciere / b.surface_carree)::numeric, 2) AS prix_m2_moyen_maison_idf\nFROM public.mutation m\nJOIN public.bien b ON m.id_bien = b.id_bien\nJOIN public.commune c ON b.com_code = c.com_code\nJOIN public.departement d ON c.dep_code = d.dep_code\nJOIN public.region r ON d.reg_code = r.reg_code\nWHERE b.type_local = 'Maison'\n  AND b.surface_carree > 0\n  AND m.valeur_fonciere > 0\n  AND r.reg_nom = 'Île-de-France';", "result": "3 745,09 € par mètre carré."}], "images": [{"f": "schema.webp", "cap": "Schéma relationnel normalisé."}, {"f": "dictionnaire.webp", "cap": "Extrait du dictionnaire de données."}, {"f": "requete-prix-m2.webp", "cap": "Les dix départements où le mètre carré est le plus cher."}, {"f": "requete-transactions.webp", "cap": "Communes de plus de 10 000 habitants avec le plus de transactions pour 1 000 habitants."}], "deliverables": [{"f": "Silic_Muhamed_1_dictionnaire_de_donnees_072025.xlsx", "l": "Dictionnaire de données"}, {"f": "Silic_Muhamed_2_support_presentation_072025.pdf", "l": "Présentation et requêtes (PDF)"}, {"f": "Silic_Muhamed_2_support_presentation_072025.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p6", "num": 6, "folder": "P06-gestion-donnees-boutique", "date": "Septembre 2025", "title": "Gestion des données d'une boutique en ligne", "client": "BottleNeck, caviste en ligne", "tech": ["python", "pandas", "viz", "clean", "stats"], "question": "Comment réconcilier l'ERP et le site web pour fiabiliser le suivi des ventes, des stocks et des marges ?", "summary": "Rapprochement de trois sources (ERP, export du site, table de liaison) après nettoyage : prix négatifs, SKU vides ou en double, statuts de stock incohérents. Les prix atypiques sont repérés par z-score et écart interquartile, puis le CA, la valorisation du stock et les marges sont analysés par produit et par type.", "steps": ["Diagnostic de qualité des trois fichiers", "Nettoyage (prix négatifs, doublons de SKU, statuts de stock)", "Jointure ERP / site web via la table de liaison", "Détection des prix atypiques (z-score, IQR)", "Analyse du CA (Pareto), des stocks, des marges et des corrélations"], "kpis": [{"v": "61 %", "l": "du catalogue fait 80 % du CA"}, {"v": "298,6 k€", "l": "de stock valorisé"}, {"v": "35", "l": "prix d'achat atypiques identifiés"}], "chart": {"title": "Corrélation avec le nombre de ventes", "type": "diverge", "unit": "", "rows": ["Prix de vente", "Prix d'achat", "Stock", "Taux de marge"], "series": [{"name": "Coefficient", "values": [-0.52, -0.5, 0.44, 0.07]}]}, "images": [{"f": "marge-type.webp", "cap": "Taux de marge moyen par type de produit : cognac et whisky en tête, champagne en bas."}, {"f": "correlations.webp", "cap": "Matrice de corrélation entre prix, stock, ventes et marge."}, {"f": "boxplot-prix.webp", "cap": "Distribution des prix d'achat et valeurs atypiques."}, {"f": "histo-outliers.webp", "cap": "Seuil haut de l'écart interquartile."}], "deliverables": [{"f": "Silic_Muhamed_1_notebook_092025.ipynb", "l": "Notebook d'analyse"}, {"f": "Silic_Muhamed_2_presentation_092025.pdf", "l": "Présentation (PDF)"}, {"f": "Silic_Muhamed_2_presentation_092025.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p7", "num": 7, "folder": "P07-dashboard-pilotage-projets", "date": "Novembre 2025", "title": "Tableau de bord de pilotage de projets", "client": "SANITORAL, projets IT et marketing à l'international", "tech": ["powerbi", "dax", "model"], "question": "Comment permettre à trois niveaux de direction de repérer d'un coup d'œil les projets qui dérapent en coût, en durée ou en livrables ?", "summary": "Dashboard Power BI construit à partir de user stories rédigées pour chaque profil (direction générale, régionale, pays). Modèle en étoile prévisionnel contre réel, mesures DAX d'écart, alertes au-delà de 15 %, sécurité au niveau des lignes par rôle, Gantt des phases et infobulles détaillées.", "steps": ["User stories par profil utilisateur", "Préparation des sept tables sous Power Query", "Modèle en étoile : faits réels et prévisionnels, dimensions projet, pays, phase", "Mesures DAX d'écart et indicateurs d'alerte", "Pages : carte des alertes, KPI, Gantt, infobulles, Q&A", "Sécurité au niveau des lignes et guide de mise à jour"], "kpis": [{"v": "15 %", "l": "seuil d'alerte sur coût, durée et livrables"}, {"v": "3", "l": "rôles de sécurité (DG, DR, DP)"}, {"v": "3", "l": "infobulles de détail par phase"}], "images": [{"f": "modele-etoile.webp", "cap": "Modèle de données en étoile."}, {"f": "user-stories.webp", "cap": "User stories rédigées pour les trois profils de direction."}, {"f": "power-query.webp", "cap": "Préparation des données sous Power Query."}], "deliverables": [{"f": "Silic_Muhamed_tableau_de_bord_112025.pbix", "l": "Rapport Power BI (.pbix)"}]}, {"id": "p8", "num": 8, "folder": "P08-index-egalite-femmes-hommes", "date": "Janvier 2026", "title": "Index de l'égalité femmes-hommes", "client": "Entreprise de 256 salariés soumise à l'Index égalité", "tech": ["knime", "clean", "rgpd"], "question": "Quel est le score de l'entreprise sur les cinq indicateurs réglementaires de l'Index égalité professionnelle ?", "summary": "Workflow KNIME qui joint trois fichiers RH, anonymise les données (noms, téléphones, situation familiale supprimés, âges remplacés par des tranches) puis calcule les cinq indicateurs officiels. L'entreprise obtient 93 points sur 100 ; le seul point faible est la parité parmi les vingt plus hautes rémunérations.", "steps": ["Jointure des trois fichiers RH", "Minimisation des données personnelles (RGPD)", "Calcul des promotions, rémunérations et augmentations par genre et tranche d'âge", "Augmentations au retour de congé maternité", "Barème officiel et score global"], "kpis": [{"v": "93 / 100", "l": "score à l'Index égalité"}, {"v": "2,15 %", "l": "écart de rémunération moyen"}, {"v": "22 / 22", "l": "promotions femmes / hommes"}], "chart": {"title": "Points obtenus par indicateur", "type": "score", "unit": "pts", "rows": ["Écart de rémunération", "Écart d'augmentations", "Écart de promotions", "Retour de congé maternité", "Parité des 20 plus hauts salaires"], "series": [{"name": "Obtenu", "values": [38, 20, 15, 15, 5]}, {"name": "Maximum", "values": [40, 20, 15, 15, 10]}]}, "images": [{"f": "workflow-knime.webp", "cap": "Workflow KNIME de préparation et de calcul."}, {"f": "score.webp", "cap": "Score par indicateur."}, {"f": "remuneration.webp", "cap": "Salaire moyen par genre et tranche d'âge."}, {"f": "promotions.webp", "cap": "Promotions par genre et tranche d'âge."}], "deliverables": [{"f": "SILIC_Muhamed_1_workflow_knime.knwf", "l": "Workflow KNIME (.knwf)"}, {"f": "SILIC_Muhamed_2_fichiercsv.csv", "l": "Fichier anonymisé (CSV)"}, {"f": "Silic_Muhamed_3_Fichier_Presentation.pdf", "l": "Présentation (PDF)"}, {"f": "Silic_Muhamed_3_Fichier_Presentation.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p9", "num": 9, "folder": "P09-analyse-ventes-librairie", "date": "Avril 2026", "title": "Analyse des ventes d'une librairie en ligne", "client": "Librairie en ligne, bilan pour le comité de direction", "tech": ["python", "pandas", "viz", "scipy", "stats", "clean"], "question": "Où se crée la valeur sur deux ans d'activité, et quels clients faut-il cibler ?", "summary": "Bilan commercial de mars 2021 à février 2023 à partir de trois bases (clients, produits, transactions) : évolution du CA, anomalie d'octobre 2021, top et flop produits, concentration du CA, segmentation BtoB / BtoC, et cinq tests statistiques pour valider ce qui influence réellement les achats.", "steps": ["Nettoyage et jointure des trois bases", "Indicateurs clés et évolution mensuelle du CA", "Analyse des catégories et des références", "Concentration du CA (courbe de Lorenz, Gini) et segmentation BtoB / BtoC", "Tests statistiques : Mann-Whitney, Kruskal-Wallis, Khi², ANOVA, Spearman"], "kpis": [{"v": "11,9 M€", "l": "de CA sur 24 mois"}, {"v": "0,446", "l": "indice de Gini du CA client"}, {"v": "52 %", "l": "du CA réalisé par 42 % de clients BtoB"}], "chart": {"title": "Chiffre d'affaires et panier moyen par catégorie", "type": "bars", "multi": true, "rows": ["Catégorie 0", "Catégorie 1", "Catégorie 2"], "series": [{"name": "CA (k€)", "values": [4420, 4654, 2780], "unit": "k€"}, {"name": "Panier moyen (€)", "values": [11.7, 19.8, 108], "unit": "€"}]}, "images": [{"f": "kpi.webp", "cap": "Chiffres clés de l'activité."}, {"f": "ca-mensuel.webp", "cap": "CA mensuel : stable, sans saisonnalité marquée."}, {"f": "clients-lorenz.webp", "cap": "Profil des clients et concentration du CA."}, {"f": "btob-btoc.webp", "cap": "Segmentation BtoB / BtoC."}, {"f": "tests.webp", "cap": "Synthèse des cinq tests statistiques."}], "deliverables": [{"f": "SILIC_Muhamed_1_notebook_042206_Analyse_Ventes.ipynb", "l": "Notebook d'analyse des ventes"}, {"f": "SILIC_Muhamed_2_notebook_042026_TestsStatistiques.ipynb", "l": "Notebook des tests statistiques"}, {"f": "SILIC_Muhamed_Support_042026.pdf", "l": "Présentation (PDF)"}, {"f": "SILIC_Muhamed_Support_042026.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p10", "num": 10, "folder": "P10-diagnostic-eau-potable", "date": "Juin 2026", "title": "Diagnostic mondial de l'accès à l'eau potable", "client": "DWFA, ONG spécialisée dans l'accès à l'eau", "tech": ["powerbi", "dax", "python", "sklearn", "model", "ml"], "question": "Quels pays cibler en priorité, et avec quel type d'intervention ?", "summary": "Dashboard Power BI sur 181 pays de 2000 à 2017 (données OMS et FAO), cadré en amont par un document validé avec le commanditaire. Modèle en étoile avec table de dates en DAX, vues mondiale, régionale et pays, et visuels Python intégrés : KMeans pour répartir les pays entre les trois domaines d'intervention de l'ONG, Isolation Forest pour isoler les priorités, régression pour projeter 2030.", "steps": ["Document de cadrage validé par le commanditaire", "Modèle en étoile à cinq tables et table de dates DAX", "Mesures DAX (TREATAS, REMOVEFILTERS, SWITCH)", "Vues mondiale, régionale et fiche pays", "Visuels Python : KMeans, Isolation Forest, projection 2030"], "kpis": [{"v": "181", "l": "pays analysés"}, {"v": "41 / 63 / 77", "l": "pays à équiper, moderniser, accompagner"}, {"v": "5", "l": "pays prioritaires confirmés par Isolation Forest"}], "chart": {"title": "Synthèse par région OMS", "type": "bars", "multi": true, "rows": ["Afrique", "Médit. orientale", "Asie du Sud-Est", "Pacifique occ.", "Amériques", "Europe"], "series": [{"name": "Accès basique (%)", "values": [62, 83, 86, 87, 93, 97], "unit": "%"}, {"name": "Mortalité WASH (/100 000)", "values": [39, 9, 8, 4, 2, 0], "unit": ""}]}, "images": [{"f": "vue-mondiale.webp", "cap": "Vue mondiale : mortalité, évolution et stabilité politique par région."}, {"f": "vue-regionale.webp", "cap": "Classements régionaux : cinq pays cumulent accès le plus faible et mortalité la plus forte."}, {"f": "kmeans-domaines.webp", "cap": "Répartition des 181 pays entre les trois domaines d'intervention (KMeans)."}, {"f": "python-isolation-forest.webp", "cap": "Pays prioritaires (Isolation Forest) et projection 2030."}, {"f": "fiche-pays.webp", "cap": "Fiche pays : l'exemple de l'Éthiopie."}], "deliverables": [{"f": "Silic_Muhamed_2_dashboard_062026.pbix", "l": "Rapport Power BI (.pbix)"}, {"f": "Silic_Muhamed_1_presentation_062026.pdf", "l": "Présentation (PDF)"}, {"f": "Silic_Muhamed_1_presentation_062026.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p11", "num": 11, "folder": "P11-etude-de-marche-export", "date": "Septembre 2026", "title": "Étude de marché pour l'export de volaille", "client": "La Poule qui Chante, producteur français de poulet bio", "tech": ["python", "pandas", "viz", "sklearn", "scipy", "clean", "ml"], "question": "Parmi près de 200 pays, lesquels prospecter en premier pour exporter un poulet bio français ?", "summary": "Bilans alimentaires FAO 2017 enrichis par une grille PESTEL de cinq indicateurs Banque mondiale récupérés par API. Après nettoyage documenté (aucune valeur inventée), une ACP résume l'information, puis une CAH et un K-means sont confrontés : ils concordent à 92 % et font ressortir une famille de 15 marchés qui consomment beaucoup de volaille sans en produire.", "steps": ["Collecte FAO et indicateurs PESTEL Banque mondiale", "Traitement documenté des valeurs manquantes et des doublons", "ACP : 4 axes conservent 70 % de l'information", "CAH (Ward) et K-means, choix de k par le coude", "Contrôle de concordance et liste courte de pays"], "kpis": [{"v": "160", "l": "pays retenus, 98 % de la population mondiale"}, {"v": "92 %", "l": "de concordance entre CAH et K-means"}, {"v": "4", "l": "marchés prioritaires : Émirats, Koweït, Oman, Hong-Kong"}], "chart": {"title": "Les quatre familles de marchés (nombre de pays)", "type": "bars", "unit": "pays", "rows": ["Marchés émergents", "Développés autosuffisants", "Dépendants des importations", "Géants autosuffisants"], "series": [{"name": "Pays", "values": [71, 71, 15, 3]}], "highlight": 2}, "images": [{"f": "projection-acp.webp", "cap": "Les pays projetés sur le premier plan factoriel."}, {"f": "cercle-correlations.webp", "cap": "Cercle des corrélations : développement du marché et dépendance aux importations."}, {"f": "dendrogramme.webp", "cap": "Dendrogramme de la classification hiérarchique (Ward)."}, {"f": "dependance-import.webp", "cap": "Consommation, dépendance aux importations et PIB par habitant."}, {"f": "quatre-marches.webp", "cap": "Les quatre marchés recommandés."}], "deliverables": [{"f": "Silic_Muhamed_1_preparation_nettoyage_analyse_exploratoire_082026.ipynb", "l": "Notebook 1 : préparation et exploration"}, {"f": "Silic_Muhamed_2_clustering_visualisations_082026.ipynb", "l": "Notebook 2 : ACP et clustering"}, {"f": "Silic_Muhamed_3_presentation_092026.pdf", "l": "Présentation au COMEX (PDF)"}, {"f": "Silic_Muhamed_3_presentation_092026.pptx", "l": "Présentation (PowerPoint)"}]}, {"id": "p12", "num": 12, "folder": "P12-detection-faux-billets", "date": "Novembre 2026", "title": "Détection automatique de faux billets", "client": "ONCFM, lutte contre la contrefaçon monétaire", "tech": ["python", "pandas", "viz", "sklearn", "scipy", "stats", "ml"], "question": "Peut-on dire si un billet est faux à partir de six mesures géométriques, en bloquant le moins possible de vrais billets ?", "summary": "Comparaison de quatre algorithmes (régression logistique, KNN, random forest, K-means) dans un pipeline sans fuite de données : imputation par régression, standardisation, réglage par validation croisée et priorité au rappel sur les faux. La régression logistique, la plus stable et la plus lisible, est livrée dans un script de prédiction en ligne de commande.", "steps": ["Exploration : ce qui distingue un faux billet", "Imputation de margin_low par régression linéaire", "Pipeline commun, découpage stratifié, validation croisée à 5 plis", "Comparaison des quatre modèles (rappel, précision, F1)", "Choix du modèle et réglage du seuil", "Script de production detection_billet.py"], "kpis": [{"v": "98,4 %", "l": "des faux billets détectés"}, {"v": "99,3 %", "l": "de billets bien classés"}, {"v": "0", "l": "vrai billet bloqué sur le jeu de test"}], "chart": {"title": "Comparaison des modèles en validation croisée", "type": "bars", "multi": true, "min": 0.95, "rows": ["Régression logistique", "Random forest", "KNN", "K-means"], "series": [{"name": "Rappel", "values": [0.984, 0.98, 0.978, 0.974]}, {"name": "Précision", "values": [0.994, 0.992, 0.994, 0.982]}, {"name": "F1", "values": [0.989, 0.986, 0.986, 0.978]}, {"name": "Accuracy", "values": [0.993, 0.991, 0.991, 0.985]}], "highlight": 0}, "code": [{"title": "Utilisation du script de prédiction", "lang": "shell", "sql": "$ python detection_billet.py --entrainer billets.csv\nModèle entraîné sur 1500 billets (500 faux)\n\n$ python detection_billet.py --csv billets_production.csv\n id   prediction    % vrai\n A_1  FAUX BILLET    0,11 %\n A_2  FAUX BILLET    0,01 %\n A_3  FAUX BILLET    0,03 %\n A_4  Vrai billet   97,94 %\n A_5  Vrai billet   99,99 %\n\n$ python detection_billet.py --csv billets_production.csv --binaire\n0 0 0 1 1", "result": "Le script est livré sous le nom Silic_Muhamed_2_script_112026.py. Options : --valeurs pour un billet saisi à la main, --seuil pour ajuster la sévérité, --sortie pour exporter en CSV."}], "images": [{"f": "matrices-confusion.webp", "cap": "Matrices de confusion des quatre modèles sur 300 billets de test."}, {"f": "coefficients.webp", "cap": "Coefficients de la régression logistique : la longueur signale un vrai billet, les marges un faux."}, {"f": "kmeans.webp", "cap": "Clusters K-means face à la vraie nature des billets."}, {"f": "boxplots.webp", "cap": "Les six dimensions selon la nature du billet."}, {"f": "application.webp", "cap": "L'application en ligne de commande."}], "deliverables": [{"f": "Silic_Muhamed_1_Notebook_analyse_112026.ipynb", "l": "Notebook d'analyse et de modélisation"}, {"f": "Silic_Muhamed_2_script_112026.py", "l": "Script de prédiction"}, {"f": "Silic_Muhamed_3_Presentation_112026.pdf", "l": "Présentation (PDF)"}, {"f": "Silic_Muhamed_3_Presentation_112026.pptx", "l": "Présentation (PowerPoint)"}]}], "experience": {"role": "Data analyst BI en alternance", "org": "Deliverup", "place": "Dijon", "dates": "Février 2025 à février 2027", "summary": "Conception, mise en production et maintenance de la chaîne décisionnelle du support client, de l'extraction des données par API jusqu'aux rapports Power BI consultés par la direction, l'équipe support et les clients.", "stack": ["Talend", "PostgreSQL", "SQL", "Power BI", "DAX", "Power Query", "Power BI Report Builder", "API REST", "Microsoft Fabric"], "flow": [{"t": "Sources", "d": "API de l'outil de support : tickets, appels, organisations, historique"}, {"t": "Talend", "d": "Extraction incrémentale, transformation, orchestration et planification des traitements"}, {"t": "PostgreSQL", "d": "Zone de staging puis entrepôt en schéma en étoile, vues SQL d'analyse"}, {"t": "Power BI", "d": "Modèle sémantique, mesures DAX, passerelle de données vers le service"}, {"t": "Utilisateurs", "d": "Rapport de direction, rapport paginé hebdomadaire, rapports clients"}], "flowNote": "Supervision centralisée des traitements en SQL, documentation technique de chaque projet. En cours : preuve de concept de migration vers Microsoft Fabric en architecture médaillon.", "missions": [{"t": "Construire la chaîne de bout en bout", "d": "Mise en place quasi complète du décisionnel support : extraction des tickets et des appels par API, modèle en étoile dans PostgreSQL, rapports Power BI et mesures DAX pour la direction."}, {"t": "Fiabiliser et maintenir", "d": "Correction d'anomalies de chargement (pagination, données arrivant en retard), supervision centralisée des traitements, orchestration et planification, documentation technique."}, {"t": "Servir les clients", "d": "Maintenance des rapports Power BI de l'offre client et intégration de nouveaux clients de bout en bout, de l'ETL jusqu'au rapport livré."}, {"t": "Automatiser le reporting", "d": "Rapport paginé hebdomadaire de l'activité du support avec Power BI Report Builder, comparaison avec la semaine précédente et l'année précédente."}, {"t": "Accompagner les utilisateurs", "d": "Présentations de l'offre Power BI devant des clients, prises en main avec de nouveaux clients, formation d'utilisateurs internes à la navigation, aux filtres et à l'extraction."}, {"t": "Préparer la suite", "d": "Preuve de concept de migration de la chaîne Talend vers Microsoft Fabric : architecture médaillon et réconciliation des données."}], "images": [{"src": "assets/img/XP/rapport-tickets.webp", "cap": "Rapport Power BI de suivi des tickets : volumes, taux de résolution, catégories, sujets et évolution mensuelle. Noms des clients floutés."}, {"src": "assets/img/XP/rapport-appels.webp", "cap": "Page téléphonie : durée des appels par client, évolution par rapport au mois précédent et indicateurs clés. Noms des clients floutés."}, {"src": "assets/img/XP/rdl-barometre.webp", "cap": "Rapport paginé hebdomadaire : baromètre comparant la semaine analysée, la semaine précédente et l'année précédente."}, {"src": "assets/img/XP/rdl-appels-jour.webp", "cap": "Rapport paginé : appels par jour, semaine analysée contre semaine de comparaison."}, {"src": "assets/img/XP/rdl-tickets-sujet.webp", "cap": "Rapport paginé : tickets par sujet, semaine analysée contre semaine de comparaison."}, {"src": "assets/img/XP/rdl-repartition.webp", "cap": "Rapport paginé : répartition des appels par client sur deux semaines. Noms des clients floutés."}, {"src": "assets/img/XP/talend-extraction-api.webp", "cap": "Job Talend d'extraction par API : pagination, reprise sur le dernier filigrane et chargement en staging."}, {"src": "assets/img/XP/talend-preparation-tickets.webp", "cap": "Job Talend de préparation des tickets : jointures avec les dimensions et alimentation de la table de faits."}]}, "venture": {"role": "Cofondateur et directeur général, en charge de la technique", "org": "ShadowStats", "place": "France et Suisse romande", "dates": "Projet entrepreneurial en cours", "summary": "Startup d'analyse de la performance sportive par GPS pour les clubs de football semi-professionnels : des capteurs portés à l'entraînement et en match jusqu'à des rapports clairs pour le staff.", "stack": ["Python", "PostgreSQL", "ReportLab", "Django", "Statistiques", "Science du sport"], "flow": [{"t": "Capteurs GPS", "d": "Gilets portés à l'entraînement et en match"}, {"t": "Extraction", "d": "Récupération et contrôle des données de séance"}, {"t": "Python et PostgreSQL", "d": "Nettoyage, calcul des indicateurs, historique par joueur"}, {"t": "Indicateurs", "d": "Indicateurs issus de la science du sport : ACWR, ratios entraînement / match, charge mécanique, haute intensité"}, {"t": "Restitution", "d": "Rapports PDF individuels et collectifs, portail client en développement"}], "flowNote": "Les repères (ratios entraînement / match, affûtage avant match, récupération après match, ACWR) s'appuient sur la littérature en science du sport et sont calculés par rapport à la référence individuelle de chaque joueur.", "missions": [{"t": "Concevoir les indicateurs", "d": "Choix et calcul d'indicateurs issus de la science du sport : ACWR (charge aiguë / chronique), ratios entraînement / match en distance et en charge, affûtage avant match et récupération après match comparés à une référence individuelle sur 28 jours, normalisation des matchs partiels."}, {"t": "Automatiser les rapports", "d": "Chaîne Python qui génère automatiquement quatre types de rapports PDF : individuel de match, hebdomadaire par joueur, synthèse hebdomadaire et rapport collectif par poste."}, {"t": "Construire la plateforme", "d": "Architecture d'une plateforme web Django avec portail client, en cours de développement."}, {"t": "Choisir et tester le matériel", "d": "Étude comparative des capteurs du marché, tests d'un prototype GNSS/IMU sur le terrain avec retours au fabricant."}, {"t": "Piloter le projet en équipe", "d": "Point hebdomadaire entre associés, travail par itérations courtes, priorisation des développements à partir des retours du club, réflexion collective sur le produit et les indicateurs."}, {"t": "Monter l'entreprise", "d": "Création de la SAS avec les associés, modélisation financière sur dix ans, prospection de clubs."}], "images": [{"src": "assets/img/SS/rapport-match-individuel.webp", "cap": "Rapport individuel de match : indicateurs de séance, rang dans l'effectif, zones de vitesse, top 3 du club et glossaire. Nom et photo du joueur floutés."}, {"src": "assets/img/SS/rapport-hebdo-joueur.webp", "cap": "Rapport hebdomadaire joueur : préparation du match, charge de la semaine, ratios entraînement / match et ACWR. Nom et photo floutés."}, {"src": "assets/img/SS/synthese-hebdo-collective.webp", "cap": "Synthèse hebdomadaire collective pour le staff : chronologie, distribution de la charge, moyennes par poste et qualité des données. Noms floutés."}, {"src": "assets/img/SS/rapport-collectif-profils.webp", "cap": "Rapport collectif de match : profil de vitesse, joueurs au-dessus et en dessous de la moyenne, évolution sur les 5 derniers matchs. Noms floutés."}, {"src": "assets/img/SS/rapport-collectif-postes.webp", "cap": "Rapport collectif : comparatif détaillé par poste avec seuils d'alerte. Noms des joueurs floutés."}], "tallThumbs": true}, "home": {"headline": "Je construis des chaînes de données de bout en bout, de l'API jusqu'au tableau de bord.", "lead": "Data analyst orienté BI. Depuis deux ans en alternance chez Deliverup, j'ai construit puis maintenu le décisionnel du support client avec Talend, PostgreSQL et Power BI. En parallèle, je suis cofondateur de ShadowStats, une startup d'analyse de la performance sportive par GPS, où je conçois les indicateurs et automatise les rapports.", "lead2": "À l'aise devant les utilisateurs : présentations clients, prises en main, formation à Power BI.", "facts": [{"k": "Disponibilité", "v": "Février 2027"}, {"k": "Postes visés", "v": "Développeur BI, data analyst"}, {"k": "Zones", "v": "France et Suisse romande"}, {"k": "Basé à", "v": "Dijon"}, {"k": "Formation", "v": "Master Data Analyst, RNCP 7"}, {"k": "Langues", "v": "Français, serbe, anglais C1"}], "kpis": [{"v": "2 ans", "l": "d'alternance en BI chez Deliverup"}, {"v": "1", "l": "startup cofondée, ShadowStats"}, {"v": "11", "l": "projets livrés pendant le Master"}, {"v": "15", "l": "compétences mobilisées en projet"}], "doors": [{"go": "xp", "t": "Expérience", "d": "La chaîne décisionnelle du support client chez Deliverup : architecture, missions et rapports Power BI.", "cta": "Voir l'expérience"}, {"go": "ss", "t": "ShadowStats", "d": "Indicateurs de science du sport et rapports PDF automatisés pour un club de football semi-professionnel.", "cta": "Découvrir ShadowStats"}, {"go": "overview", "t": "Projets de formation", "d": "Onze projets du Master Data Analyst, filtrables par outil et par méthode, avec tous les livrables.", "cta": "Explorer les projets"}], "stack": [["Données", "SQL, PostgreSQL, Talend, Microsoft Fabric"], ["Visualisation", "Power BI, DAX, Power Query, Report Builder"], ["Analyse", "Python, pandas, scikit-learn, statistiques"]]}}</script>
+<script>
+{
+const PREVIEW = false;
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const P = DATA.projects, T = DATA.tech;
+const TECH = Object.fromEntries(T.map(t => [t.id, t]));
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = {janvier:1,février:2,mars:3,avril:4,mai:5,juin:6,juillet:7,août:8,septembre:9,octobre:10,novembre:11,décembre:12};
+const MSHORT = ['','janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+P.forEach(p => { const [m, y] = p.date.toLowerCase().split(' '); p.y = +y; p.m = MONTHS[m]; p.key = p.y*100 + p.m; });
+const TONES = ['#0F7173','#4FA3A5','#A6D3D4'];
+
+/* liens vers les livrables */
+const GH = (() => { const h = location.hostname; if (!h.endsWith('github.io')) return null; const seg = location.pathname.split('/').filter(Boolean)[0]; return {user:h.split('.')[0], repo: seg && !seg.includes('.') ? seg : h}; })();
+const VIEW = ['ipynb','py','pdf','csv','md'], DL = ['pbix','knwf','pptx','xlsx'];
+const fileHref = (p, f) => { const path = `projets/${p.folder}/${f}`, ext = f.split('.').pop().toLowerCase(); return GH && VIEW.includes(ext) ? `https://github.com/${GH.user}/${GH.repo}/blob/main/${encodeURI(path)}` : encodeURI(path); };
+const folderHref = p => GH ? `https://github.com/${GH.user}/${GH.repo}/tree/main/projets/${p.folder}` : `projets/${p.folder}/`;
+
+/* état */
+const F = {outil:'', methode:''};
+let sort = {k:'date', dir:-1}, hotId = null, current = P[P.length-1].id;
+
+$('#upd').textContent = 'Actualisé le ' + new Date().toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+$('#about-intro').textContent = DATA.profile.intro;
+
+/* segments */
+const fillSel = (el, group, all) => { el.innerHTML = `<option value="">${all}</option>` + T.filter(t => t.group === group).map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join(''); };
+fillSel($('#f-outil'), 'Outils', 'Tous les outils');
+fillSel($('#f-methode'), 'Méthodes', 'Toutes les méthodes');
+const filtered = () => P.filter(p => (!F.outil || p.tech.includes(F.outil)) && (!F.methode || p.tech.includes(F.methode)));
+['outil','methode'].forEach(k => $('#f-'+k).addEventListener('change', e => { F[k] = e.target.value; render(); }));
+$('#f-clear').onclick = () => { F.outil = F.methode = ''; ['outil','methode'].forEach(k => $('#f-'+k).value = ''); render(); };
+function setSkill(id){ const g = TECH[id].group === 'Outils' ? 'outil' : 'methode'; F[g] = F[g] === id ? '' : id; $('#f-'+g).value = F[g]; render(); }
+
+/* KPI */
+function renderKpis(list){
+  const skills = new Set(list.flatMap(p => p.tech));
+  const keys = list.map(p => p.key).sort((a,b) => a-b);
+  const lab = k => `${MSHORT[k%100]} ${Math.floor(k/100)}`, k0 = keys[0], k1 = keys[keys.length-1];
+  const span = list.length ? (Math.floor(k1/100) - Math.floor(k0/100))*12 + (k1%100) - (k0%100) : 0;
+  const per = !list.length ? ['-', 'aucun projet'] : span ? [`${span} mois`, `de ${lab(k0)} à ${lab(k1)}`] : [lab(k0), 'période couverte'];
+  const k = [
+    [list.length, list.length > 1 ? 'projets livrés et soutenus' : 'projet livré et soutenu'],
+    [skills.size, 'compétences mobilisées'],
+    [list.reduce((a,p) => a + p.deliverables.length, 0), 'livrables consultables'],
+    per
+  ];
+  $('#kpis').innerHTML = k.map(([v,l]) => `<div class="card kpi"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+}
+
+/* camembert */
+function renderPie(list){
+  const svg = $('#pie'), R = 200, tot = list.reduce((a,p) => a + p.tech.length, 0);
+  if (!list.length){ svg.innerHTML = `<circle r="${R}" fill="${'#F0F2F5'}"></circle><text text-anchor="middle" dominant-baseline="central" fill="#5D6773" font-size="18">Aucun projet</text>`; return; }
+  let a0 = -Math.PI/2, h = '';
+  list.forEach((p, i) => {
+    const a1 = a0 + p.tech.length/tot*2*Math.PI, mid = (a0+a1)/2, big = a1-a0 > Math.PI ? 1 : 0;
+    const pt = (r,a) => `${(r*Math.cos(a)).toFixed(1)},${(r*Math.sin(a)).toFixed(1)}`;
+    const tone = TONES[i % 3], dark = i % 3 === 2;
+    const shape = list.length === 1 ? `<circle r="${R}" fill="${tone}"></circle>` : `<path d="M0,0 L${pt(R,a0)} A${R},${R} 0 ${big} 1 ${pt(R,a1)} Z" fill="${tone}"></path>`;
+    const lr = list.length === 1 ? 0 : .7*R;
+    h += `<g class="slice" tabindex="0" role="button" data-id="${p.id}" aria-label="Projet ${p.num} : ${esc(p.title)}" style="--dx:${(16*Math.cos(mid)).toFixed(1)}px;--dy:${(16*Math.sin(mid)).toFixed(1)}px">${shape}<text x="${(lr*Math.cos(mid)).toFixed(1)}" y="${(lr*Math.sin(mid)).toFixed(1)}" fill="${dark ? '#1E242B' : '#fff'}">${p.num}</text></g>`;
+    a0 = a1;
+  });
+  svg.innerHTML = h;
+  svg.querySelectorAll('.slice').forEach(g => {
+    g.addEventListener('pointerenter', () => setHot(g.dataset.id));
+    g.addEventListener('pointerleave', () => setHot(null));
+    g.addEventListener('focus', () => setHot(g.dataset.id));
+    g.addEventListener('blur', () => setHot(null));
+    g.addEventListener('click', () => openProject(g.dataset.id));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openProject(g.dataset.id); } });
+  });
+}
+function renderTip(list){
+  const p = hotId && P.find(x => x.id === hotId);
+  if (!p){
+    const n = list.length, s = new Set(list.flatMap(x => x.tech)).size;
+    $('#tip').innerHTML = `<div class="k">Sélection actuelle</div><div class="t">${n} projet${n>1?'s':''}, ${s} compétence${s>1?'s':''}</div><div class="r"><span>Le plus récent</span><strong>${n ? 'Projet ' + list[n-1].num : '-'}</strong></div><div class="r"><span>Le plus complet</span><strong>${n ? 'Projet ' + [...list].sort((a,b) => b.tech.length - a.tech.length || b.key - a.key)[0].num : '-'}</strong></div>`;
+    return;
+  }
+  $('#tip').innerHTML = `<div class="k">Projet ${p.num}, ${esc(p.date.toLowerCase())}</div><div class="t">${esc(p.title)}</div><div class="r"><span>Compétences</span><strong>${p.tech.length}</strong></div><div class="r"><span>Résultat</span><strong>${esc(p.kpis[0].v)}</strong></div><div class="r"><span>Livrables</span><strong>${p.deliverables.length}</strong></div>`;
+}
+
+/* matrice */
+function renderMatrix(list){
+  const ids = new Set(list.map(p => p.id));
+  let h = `<div class="mx-row" style="--n:${P.length}"><span></span>${P.map(p => `<div class="mx-head${ids.has(p.id)?'':' dim'}" data-col="${p.id}"><button type="button" data-open="${p.id}" title="${esc(p.title)}">${p.num}</button></div>`).join('')}</div>`;
+  let grp = null;
+  T.forEach(t => {
+    if (t.group !== grp){ grp = t.group; h += `<div style="font-size:12px;color:var(--muted);margin:10px 0 2px">${esc(grp)}</div>`; }
+    const sel = F.outil === t.id || F.methode === t.id;
+    h += `<div class="mx-row" style="--n:${P.length}"><button type="button" class="mx-lab${sel?' sel':''}" data-skill="${t.id}" aria-pressed="${sel}">${esc(t.label)}</button>${P.map(p => `<span class="cell${p.tech.includes(t.id)?' on':''}${ids.has(p.id)?'':' dim'}" data-col="${p.id}"></span>`).join('')}</div>`;
+  });
+  $('#mx').innerHTML = h;
+}
+$('#mx').addEventListener('click', e => { const s = e.target.closest('[data-skill]'); if (s) setSkill(s.dataset.skill); const o = e.target.closest('[data-open]'); if (o) openProject(o.dataset.open); });
+$('#mx').addEventListener('mouseover', e => { const c = e.target.closest('[data-col]'); setHot(c ? c.dataset.col : null); });
+$('#mx').addEventListener('mouseleave', () => setHot(null));
+
+/* tableau */
+const COLS = [{k:'num',l:'N°'},{k:'title',l:'Projet'},{k:'client',l:'Client'},{k:'date',l:'Date'},{k:'tools',l:'Outils',ns:1},{k:'n',l:'Compétences'},{k:'kpi',l:'Résultat clé',ns:1}];
+function renderTable(list){
+  const val = (p,k) => k==='num' ? p.num : k==='title' ? p.title : k==='client' ? p.client : k==='date' ? p.key : p.tech.length;
+  const rows = [...list].sort((a,b) => { const x = val(a,sort.k), y = val(b,sort.k); return (typeof x === 'string' ? x.localeCompare(y,'fr') : x - y) * sort.dir; });
+  $('#tbl thead').innerHTML = '<tr>' + COLS.map(c => c.ns ? `<th scope="col">${c.l}</th>` : `<th scope="col" aria-sort="${sort.k===c.k ? (sort.dir>0?'ascending':'descending') : 'none'}"><button type="button" data-sort="${c.k}">${c.l}<span class="arr">${sort.k===c.k ? (sort.dir>0?'▲':'▼') : ''}</span></button></th>`).join('') + '</tr>';
+  $('#tbl tbody').innerHTML = rows.length ? rows.map(p => `<tr class="r" data-id="${p.id}" tabindex="0">
+    <td class="n">${p.num}</td><td class="ti">${esc(p.title)}</td><td style="color:var(--muted)">${esc(p.client.split(',')[0])}</td>
+    <td style="white-space:nowrap">${MSHORT[p.m]} ${p.y}</td>
+    <td><div class="chips">${p.tech.filter(t => TECH[t].group === 'Outils').map(t => `<span class="chip">${esc(TECH[t].label)}</span>`).join('')}</div></td>
+    <td><div class="dbar"><i style="width:${p.tech.length/7*90}px"></i><strong>${p.tech.length}</strong></div></td>
+    <td class="num">${esc(p.kpis[0].v)}<span class="fn" style="font-weight:500;white-space:normal">${esc(p.kpis[0].l)}</span></td></tr>`).join('') : `<tr><td colspan="7" class="empty">Aucun projet ne correspond à ces filtres. <button class="clear" type="button" data-clear>Effacer les filtres</button></td></tr>`;
+  $('#tbl-foot').textContent = `${rows.length} projet${rows.length>1?'s':''} sur ${P.length}. Cliquez sur une ligne pour ouvrir sa page de détail.`;
+}
+$('#tbl').addEventListener('click', e => {
+  const s = e.target.closest('[data-sort]'); if (s){ sort = {k:s.dataset.sort, dir: sort.k === s.dataset.sort ? -sort.dir : (s.dataset.sort==='date'||s.dataset.sort==='n' ? -1 : 1)}; renderTable(filtered()); return; }
+  if (e.target.closest('[data-clear]')) return $('#f-clear').click();
+  const r = e.target.closest('tr.r'); if (r) openProject(r.dataset.id);
+});
+$('#tbl').addEventListener('keydown', e => { const r = e.target.closest('tr.r'); if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openProject(r.dataset.id); } });
+$('#tbl').addEventListener('mouseover', e => { const r = e.target.closest('tr.r'); setHot(r ? r.dataset.id : null); });
+$('#tbl').addEventListener('mouseleave', () => setHot(null));
+
+/* mise en surbrillance croisée */
+function setHot(id){
+  if (id === hotId) return; hotId = id;
+  const pie = $('#pie'); pie.classList.toggle('hovering', !!id);
+  pie.querySelectorAll('.slice').forEach(g => g.classList.toggle('hot', g.dataset.id === id));
+  const mx = $('.mx'); mx.classList.toggle('hl-col', !!id);
+  mx.querySelectorAll('[data-col]').forEach(c => c.classList.toggle('col-hot', c.dataset.col === id));
+  document.querySelectorAll('#tbl tr.r').forEach(r => r.classList.toggle('hot', r.dataset.id === id));
+  renderTip(filtered());
+}
+
+function render(){
+  const list = filtered();
+  $('#f-clear').hidden = !(F.outil || F.methode);
+  hotId = null;
+  renderKpis(list); renderPie(list); renderTip(list); renderMatrix(list); renderTable(list);
+}
+
+/* graphiques de la page détail */
+const COLORS = ['#0F7173','#4FA3A5','#E4572E','#8C9BA3'];
+const fmt = (v,d) => v.toLocaleString('fr-FR', {maximumFractionDigits: d ?? (Math.abs(v) < 1 ? 3 : 1)});
+function chartHTML(c){
+  const modes = c.type === 'stack' ? c.modes : (c.multi ? c.series.map(s => s.name) : null);
+  return `<div class="vis-h"><h3>${esc(c.title)}</h3>${modes ? `<div class="seg" role="group" aria-label="Indicateur">${modes.map((m,i) => `<button type="button" aria-pressed="${i===0}" data-mode="${i}">${esc(m)}</button>`).join('')}</div>` : ''}</div>
+    <div class="bars ${c.type}"></div>
+    ${c.type==='stack' ? `<div class="legend">${c.series.map((s,i) => `<span><i style="background:${COLORS[i]}"></i>${esc(s.name)}</span>`).join('')}</div>` : ''}
+    ${c.type==='score' ? `<div class="legend"><span><i style="background:${COLORS[0]}"></i>Points obtenus</span><span><i style="background:var(--off)"></i>Maximum possible</span></div>` : ''}
+    ${c.min ? `<p class="note">Échelle à partir de ${fmt(c.min*100)} % pour rendre les écarts visibles.</p>` : ''}`;
+}
+function drawChart(el, c, mode){
+  const box = el.querySelector('.bars'), fresh = !box.children.length;
+  const pct = (v,max,min=0) => Math.max(0,(v-min)/(max-min)*100);
+  let rows;
+  if (c.type === 'stack'){
+    const tot = c.rows.map((_,i) => c.series.reduce((a,s) => a + s.values[i], 0)), max = Math.max(...tot);
+    rows = c.rows.map((r,i) => ({lab:r, val: mode===0 ? fmt(tot[i],0)+' €' : '100 %', segs: c.series.map((s,k) => ({w: mode===0 ? pct(s.values[i],max) : s.values[i]/tot[i]*100, col: COLORS[k], t: `${s.name} : ${mode===0 ? fmt(s.values[i],0)+' €' : fmt(s.values[i]/tot[i]*100,0)+' %'}`}))}));
+  } else if (c.type === 'diverge'){
+    rows = c.rows.map((r,i) => ({lab:r, val:(c.series[0].values[i]>0?'+':'') + c.series[0].values[i].toLocaleString('fr-FR',{minimumFractionDigits:2}), div:c.series[0].values[i]}));
+  } else if (c.type === 'score'){
+    rows = c.rows.map((r,i) => ({lab:r, val:`${c.series[0].values[i]} / ${c.series[1].values[i]}`, got:c.series[0].values[i], max:c.series[1].values[i]}));
+  } else {
+    const s = c.series[mode||0], unit = s.unit ?? c.unit ?? '', max = Math.max(...s.values);
+    const shown = v => c.min ? (v*100).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %' : fmt(v, v>=100?0:1) + (unit ? (unit==='%' ? ' %' : ' '+unit) : '');
+    rows = c.rows.map((r,i) => ({lab:r, val:shown(s.values[i]), segs:[{w: c.min ? pct(s.values[i],1,c.min) : pct(s.values[i],max), hl: c.highlight===i}]}));
+  }
+  const maxScore = c.type==='score' ? Math.max(...c.series[1].values) : 0;
+  if (fresh) box.innerHTML = rows.map(r => `<div class="bar-row"><span>${esc(r.lab)}</span><div class="track">${
+    r.div!==undefined ? '<div class="half neg"><div class="fill neg" style="width:0"></div></div><div class="half"><div class="fill" style="width:0"></div></div>' :
+    r.got!==undefined ? '<div class="fill max" style="width:0"></div><div class="fill got" style="width:0"></div>' :
+    r.segs.map(s => `<div class="fill${s.hl?' hl':''}" style="width:0;${s.col?'background:'+s.col:''}"></div>`).join('')}</div><span class="val"></span></div>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => [...box.children].forEach((el,i) => {
+    const r = rows[i]; el.querySelector('.val').textContent = r.val;
+    if (r.div!==undefined){ el.querySelector('.fill.neg').style.width = (r.div<0 ? -r.div*100 : 0)+'%'; el.querySelector('.half:not(.neg) .fill').style.width = (r.div>0 ? r.div*100 : 0)+'%'; }
+    else if (r.got!==undefined){ el.querySelector('.fill.max').style.width = r.max/maxScore*100+'%'; el.querySelector('.fill.got').style.width = r.got/maxScore*100+'%'; }
+    else el.querySelectorAll('.fill').forEach((f,k) => { f.style.width = r.segs[k].w+'%'; if (r.segs[k].t) f.title = r.segs[k].t; });
+  })));
+}
+function hl(src, lang){
+  const s = esc(src);
+  if (lang === 'shell') return s.replace(/^(\$ .*)$/gm,'<span class="kw">$1</span>').replace(/(FAUX BILLET)/g,'<span class="nb">$1</span>');
+  return s.replace(/(&#39;[^&]*?&#39;)/g,'<span class="str">$1</span>').replace(/\b(SELECT|FROM|JOIN|ON|WHERE|AND|GROUP BY|ORDER BY|DESC|LIMIT|AS|COUNT|FILTER|BETWEEN|ROUND|AVG|NULLIF)\b/g,'<span class="kw">$1</span>');
+}
+
+/* page détail */
+function renderDetail(){
+  const i = P.findIndex(p => p.id === current), p = P[i];
+  $('#tab-detail').textContent = `Détail : projet ${p.num}`;
+  $('#pg-detail').innerHTML = `
+  <div class="crumb"><button class="btn" type="button" data-go="overview">Retour aux projets de formation</button>
+    <span style="display:flex;gap:8px"><button class="btn" type="button" id="d-prev" ${i===0?'disabled':''}>Projet précédent</button><button class="btn" type="button" id="d-next" ${i===P.length-1?'disabled':''}>Projet suivant</button></span></div>
+  <div class="card d-head">
+    <div>
+      <div class="d-meta">${esc(p.client)}, ${esc(p.date.toLowerCase())}</div>
+      <h2 class="d-title" id="d-title" tabindex="-1">${esc(p.title)}</h2>
+      <p class="d-q">${esc(p.question)}</p>
+      <p class="d-sum">${esc(p.summary)}</p>
+      <div class="tags" style="margin-top:16px">${p.tech.map(t => `<span class="chip">${esc(TECH[t].label)}</span>`).join('')}</div>
+    </div>
+    <div class="d-num" aria-hidden="true">${p.num}</div>
+  </div>
+  <div class="d-kpis">${p.kpis.map(k => `<div class="card kpi"><strong>${esc(k.v)}</strong><span>${esc(k.l)}</span></div>`).join('')}</div>
+  <div class="d-grid">
+    <div style="display:grid;gap:12px;align-content:start">
+      ${p.chart ? `<div class="card vis" data-chart>${chartHTML(p.chart)}</div>` : ''}
+      ${p.code ? `<div class="card vis"><div class="vis-h"><h3>${p.code[0].lang==='shell' ? 'Livré en production' : 'Extraits SQL'}</h3></div>${p.code.map(c => `<div class="code"><header>${esc(c.title)}</header><pre><code>${hl(c.sql,c.lang)}</code></pre>${c.result ? `<div class="res">${esc(c.result)}</div>` : ''}</div>`).join('')}</div>` : ''}
+    </div>
+    <div style="display:grid;gap:12px;align-content:start">
+      <div class="card vis"><div class="vis-h"><h3>Démarche</h3></div><ol class="steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+      <div class="card vis"><div class="vis-h"><h3>Livrables</h3><span>${p.deliverables.length} fichiers</span></div>
+        <table class="files"><caption class="sr">Livrables</caption><tbody>${p.deliverables.map(d => { const ext = d.f.split('.').pop().toLowerCase(), dl = DL.includes(ext);
+          return `<tr><td style="width:64px"><span class="ext ${ext}">${ext.toUpperCase()}</span></td><td><strong>${esc(d.l)}</strong><span class="fn">${esc(d.f)}</span></td><td class="act">${PREVIEW ? '<span class="btn" style="opacity:.5">Sur GitHub</span>' : `<a class="btn" href="${fileHref(p,d.f)}" target="_blank" rel="noopener"${dl?' download':''}>${dl?'Télécharger':'Ouvrir'}</a>`}</td></tr>`; }).join('')}</tbody></table>
+        ${PREVIEW ? '<p class="note">Aperçu : les liens deviennent actifs une fois le site publié sur GitHub.</p>' : `<a class="btn teal" style="margin-top:14px" href="${folderHref(p)}" target="_blank" rel="noopener">Voir le dossier complet</a>`}
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px">      <div class="card vis"><div class="vis-h"><h3>Visuels</h3><span>${p.images.length} visuels, cliquez pour agrandir</span></div>
+        <div class="gallery">${p.images.map((im,k) => `<figure><button type="button" data-lb="${k}" aria-label="Agrandir : ${esc(im.cap)}"><img loading="lazy" src="assets/img/P${p.num}/${im.f}" alt="${esc(im.cap)}"></button><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div>
+      </div>
+  </div>`;
+  const ch = $('#pg-detail [data-chart]');
+  if (ch){ drawChart(ch, p.chart, 0); ch.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; ch.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x===b)); drawChart(ch, p.chart, +b.dataset.mode); }); }
+  $('#d-prev').onclick = () => openProject(P[i-1].id);
+  $('#d-next').onclick = () => openProject(P[i+1].id);
+  const imgs = p.images.map(im => ({src:`assets/img/P${p.num}/${im.f}`, cap:im.cap}));
+  $('#pg-detail').querySelectorAll('[data-lb]').forEach(b => b.onclick = () => openLb(imgs, +b.dataset.lb));
+}
+
+/* pages expérience et ShadowStats */
+function renderCareer(sel, c, id){
+  $(sel).innerHTML = `
+  <div class="card c-head">
+    <div><div class="d-meta">${esc(c.place)}</div><h2 class="c-org" id="${id}-title">${esc(c.org)}</h2><p class="c-role">${esc(c.role)}</p><p class="c-sum">${esc(c.summary)}</p>
+      <div class="tags" style="margin-top:16px">${c.stack.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>
+    <div class="c-dates"><strong>${esc(c.dates)}</strong></div>
+  </div>
+  <div class="card vis" style="margin-top:12px"><div class="vis-h"><h3>La chaîne de données</h3><span>De la source à l'utilisateur</span></div>
+    <div class="flow">${c.flow.map(f => `<div class="step"><b>${esc(f.t)}</b><span>${esc(f.d)}</span></div>`).join('')}</div>
+    <p class="note">${esc(c.flowNote)}</p></div>
+  <div class="missions" style="margin-top:12px">${c.missions.map(m => `<div class="card mission"><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div>`).join('')}</div>
+  <div class="card vis" style="margin-top:12px"><div class="vis-h"><h3>Visuels</h3><span>${c.images.length ? (id === 'xp' ? 'Noms des clients floutés volontairement' : c.images.length + ' visuels') : ''}</span></div>
+    ${c.images.length ? `<div class="gallery${c.tallThumbs ? ' tall' : ''}">${c.images.map((im,k) => `<figure><button type="button" data-lbx="${k}" aria-label="Agrandir : ${esc(im.cap)}"><img loading="lazy" src="${esc(im.src)}" alt="${esc(im.cap)}"></button><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div>`
+      : `<div class="pending">Visuels à venir : exemples de rapports générés sur des données fictives.</div>`}</div>`;
+  $(sel).querySelectorAll('[data-lbx]').forEach(b => b.onclick = () => openLb(c.images, +b.dataset.lbx));
+}
+renderCareer('#pg-xp', DATA.experience, 'xp');
+renderCareer('#pg-ss', DATA.venture, 'ss');
+
+/* accueil */
+function renderHome(){
+  const h = DATA.home, pr = DATA.profile;
+  $('#pg-home').innerHTML = `
+  <div class="home-hero">
+    <div class="card hero-main">
+      <p class="who">${esc(pr.name || 'Muhamed Silic')}, data analyst orienté BI</p>
+      <h2 id="home-title">${esc(h.headline)}</h2>
+      <p class="lead">${esc(h.lead)}</p>
+      <p class="lead2">${esc(h.lead2)}</p>
+      <div class="hero-cta">
+        ${pr.email ? `<a class="btn coral" href="mailto:${esc(pr.email)}">Écrire un e-mail</a>` : ''}
+        ${pr.linkedin ? `<a class="btn" href="${esc(pr.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}
+        <a class="btn teal" href="#experience" data-go="xp">Voir mon expérience</a>
+      </div>
+    </div>
+    <aside class="card facts" aria-label="En bref"><h3>En bref</h3>${h.facts.map((f,i) => `<div class="fact${i===0?' hl':''}"><span>${esc(f.k)}</span><strong>${esc(f.v)}</strong></div>`).join('')}</aside>
+  </div>
+  <div class="kpis">${h.kpis.map(k => `<div class="card kpi"><strong>${esc(k.v)}</strong><span>${esc(k.l)}</span></div>`).join('')}</div>
+  <div class="doors">${h.doors.map(d => `<div class="card door"><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><button class="btn" type="button" data-go="${d.go}">${esc(d.cta)}</button></div>`).join('')}</div>
+  <div class="stackrow">${h.stack.map(([k,v]) => `<div class="card"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join('')}</div>`;
+}
+renderHome();
+
+/* navigation entre pages */
+function show(page, push=true){
+  ['home','xp','ss','overview','detail','apropos'].forEach(k => { $('#pg-'+k).classList.toggle('on', k===page); $('#tab-'+k).setAttribute('aria-selected', k===page); });
+  if (page === 'detail') renderDetail();
+  const HASH = {home:'', xp:'experience', ss:'shadowstats', overview:'projets', detail:current, apropos:'apropos'};
+  if (push) history.replaceState(null, '', HASH[page] ? '#' + HASH[page] : location.pathname + location.search);
+  window.scrollTo(0,0);
+  if (page === 'detail') $('#d-title').focus({preventScroll:true});
+}
+function openProject(id){ if (!P.some(p => p.id === id)) return; current = id; show('detail'); }
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g){ e.preventDefault(); show(g.dataset.go); } });
+function route(){ const h = location.hash.slice(1), M = {shadowstats:'ss', projets:'overview', apropos:'apropos', experience:'xp'};
+  if (P.some(p => p.id === h)){ current = h; show('detail', false); } else show(M[h] || 'home', false); }
+window.addEventListener('hashchange', route);
+
+/* visionneuse */
+const lb = $('#lb'); let lbi = 0;
+let lbList = [];
+function openLb(list, k){ lbList = list; lbi = (k + list.length) % list.length; const im = list[lbi]; $('#lb-img').src = im.src; $('#lb-img').alt = im.cap; $('#lb-cap').textContent = `${im.cap} (${lbi+1}/${list.length})`; if (!lb.open) lb.showModal(); }
+$('#lb-prev').onclick = () => openLb(lbList, lbi-1); $('#lb-next').onclick = () => openLb(lbList, lbi+1); $('#lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-img')) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') openLb(lbList, lbi+1); if (e.key === 'ArrowLeft') openLb(lbList, lbi-1); });
+
+/* contact */
+const L = [], gh = DATA.profile.github || (GH ? `https://github.com/${GH.user}` : '');
+if (gh) L.push(`<a href="${esc(gh)}">GitHub</a>`);
+if (DATA.profile.linkedin) L.push(`<a href="${esc(DATA.profile.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+if (DATA.profile.email) L.push(`<a href="mailto:${esc(DATA.profile.email)}">${esc(DATA.profile.email)}</a>`);
+$('#links').innerHTML = L.join('') || '<p style="margin:0;font-size:14px;color:var(--muted)">Liens GitHub, LinkedIn et e-mail à renseigner dans le bloc profile.</p>';
+
+render(); route();
+}
+</script>
+</body>
+</html>
