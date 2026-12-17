@@ -150,10 +150,27 @@ button.tile:hover .fx,button.tile:focus-visible .fx{opacity:1}
 .hb-r .n{font-size:14px;font-weight:800;text-align:right}
 
 /* réalisations */
-.idt .pitch{margin:12px 0 0;font-size:16.5px;line-height:1.55;color:#E3E8EF;max-width:60ch}
+.idt .pitch{margin:16px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#E3E8EF;max-width:44ch}
 .facts{margin-top:14px;display:flex;flex-direction:column;gap:4px}
 .facts p{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:13.5px;color:#C9D1DE;line-height:1.45}
 .facts b{color:#fff;font-weight:700}
+.idt h1{margin:0;font-size:clamp(36px,4.6vw,66px)}
+.idt .acts{padding-top:26px;margin-top:0}
+.st3{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.st3>*{display:flex;flex-direction:column;gap:4px;border:0;border-top:2px solid #2C3A52;background:none;color:#fff;text-align:left;padding:12px 14px 4px 0;margin-right:14px}
+.st3>button{cursor:pointer}
+.st3>button:hover b{text-decoration:underline;text-decoration-color:var(--jaune);text-decoration-thickness:2px;text-underline-offset:3px}
+.st3 span{font-size:12.5px;font-weight:700;color:#8C99AD}
+.st3 b{font-size:15px;font-weight:700;line-height:1.35}
+.st3 .nx{border-top-color:var(--jaune)}
+.st3 .nx b{color:var(--jaune)}
+.meta2{margin:14px 0 0;font-size:13px;color:#8C99AD}
+.why-l{list-style:none;margin:0;padding:0}
+.why-l li{padding:11px 0;border-top:1px solid var(--line-2)}
+.why-l li:first-child{border-top:0;padding-top:2px}
+.why-l b{display:block;font-size:15.5px;font-weight:800}
+.why-l span{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--body)}
+@media (max-width:700px){.st3{grid-template-columns:1fr}.st3>*{margin-right:0}}
 .idnow{margin-top:18px;display:flex;flex-direction:column;border-top:1px solid #2C3A52}
 .idnow>button,.idnow>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;border:0;border-bottom:1px solid #2C3A52;background:none;color:#fff;text-align:left;padding:12px 8px;margin:0 -8px}
 .idnow>button{cursor:pointer}
@@ -565,24 +582,21 @@ function renderHome(){
       <h1 class="disp" id="home-title">${esc(PR.name)}</h1>
       <p class="role">${esc(PR.headline)}</p>
       <p class="pitch">${esc(PR.pitch)}</p>
-      <div class="idnow">
-        <button type="button" data-go="xp"><b>${esc(H.now[0].t)}</b><span>${esc(H.now[0].d)}</span><em>Voir la page</em></button>
-        <button type="button" data-go="ss"><b>${esc(H.now[1].t)}</b><span>${esc(H.now[1].d)}</span><em>Voir la page</em></button>
-        <div class="target"><b>${esc(H.now[2].t)}</b><span>${esc(H.now[2].d)}</span></div>
-      </div>
-      <div class="facts">
-        <p><b>Langues</b>${H.langs.map(l => `${esc(l.l)} (${esc(l.n.charAt(0).toLowerCase() + l.n.slice(1))})`).join(', ')}</p>
-        <p><b>Basé à</b>Dijon</p>
-      </div>
       <div class="acts">
         <button class="b1" type="button" id="hero-ask">Poser une question</button>
         ${PR.cv ? `<a class="b2" href="${esc(PR.cv)}" ${ext}>Mon CV</a>` : ''}
         <button class="b2" type="button" data-pop="contact">Me contacter</button>
       </div>
+      <div class="st3">
+        <button type="button" data-go="xp"><span>Aujourd'hui</span><b>Data analyst BI en alternance chez Deliverup</b></button>
+        <button type="button" data-go="ss"><span>En parallèle</span><b>Cofondateur de ShadowStats</b></button>
+        <div class="nx"><span>Prochaine étape</span><b>Business analyst ou consultant BI</b></div>
+      </div>
+      <p class="meta2">Basé à Dijon. ${H.langs.map(l => `${esc(l.l)}${/C1/.test(l.n) ? ' (C1)' : ''}`).join(', ')}.</p>
     </section>
     <section class="tile s5 why" data-k="why">
       <div class="tile-h"><h2>Pourquoi ce poste</h2></div>
-      ${H.why.map(w => `<div class="why-r"><b>${esc(w.t)}</b><span>${esc(w.d)}</span></div>`).join('')}
+      <ul class="why-l">${H.why.map(w => `<li><b>${esc(w.t)}</b><span>${esc(w.d)}</span></li>`).join('')}</ul>
     </section>
 
     <section class="tile s12" data-k="real">
