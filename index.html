@@ -158,7 +158,9 @@ p{margin:0}
 dialog.rg-d{width:min(640px,92vw);max-height:86vh;border:2px solid var(--navy);background:#fff;color:var(--ink)}
 .rg-d .d-h .k{margin-top:4px}
 .rg-d .todo{color:var(--muted);font-style:italic}
-.rg-d .d-b blockquote{margin:0;font-size:16px;line-height:1.65;color:var(--body);white-space:pre-line}
+.rg-d .d-b blockquote{margin:0;font-size:16px;line-height:1.65;color:var(--body)}
+.rg-d .d-b blockquote p{margin:0}
+.rg-d .d-b blockquote p+p{margin-top:12px}
 .dom h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;background:var(--navy);color:#fff;font-size:13px;font-stretch:100%;vertical-align:2px}
 #shadowstats .dom h3 .n{background:var(--steel)}
 .dom details{border-bottom:1px solid var(--line)}
@@ -516,9 +518,9 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
 </dialog>
 <!-- Témoignages : remplacer les textes entre crochets. "extrait" s'affiche sur la carte, "texte" dans la fenêtre. -->
 <script id="regards" type="application/json">[
-  {"nom":"[Prénom Nom]","fonction":"Directeur technique, Deliver Up","extrait":"[Extrait du témoignage, à venir]","texte":"[Témoignage intégral, à venir]"},
-  {"nom":"[Prénom Nom]","fonction":"Tutrice d'alternance, Data Scientist, Deliver Up","extrait":"[Extrait du témoignage, à venir]","texte":"[Témoignage intégral, à venir]"},
-  {"nom":"[Prénom Nom]","fonction":"Responsable du support, Deliver Up","extrait":"[Extrait du témoignage, à venir]","texte":"[Témoignage intégral, à venir]"}
+  {"nom": "[Prénom Nom]", "fonction": "Directeur technique, Deliver Up", "extrait": "[Extrait du témoignage, à venir]", "texte": "[Témoignage intégral, à venir]"},
+  {"nom": "[Prénom Nom]", "fonction": "Tutrice d'alternance, Data Scientist, Deliver Up", "extrait": "[Extrait du témoignage, à venir]", "texte": "[Témoignage intégral, à venir]"},
+  {"nom": "Cindy Lami", "fonction": "Responsable du support, Deliver Up", "extrait": "Au-delà de ses compétences techniques, j'ai particulièrement apprécié la qualité de nos échanges, sa disponibilité et la fluidité de notre collaboration.", "texte": "J'ai eu beaucoup de plaisir à travailler avec Muhamed sur différents projets.\nAu-delà de ses compétences techniques, j'ai particulièrement apprécié la qualité de nos échanges, sa disponibilité et la fluidité de notre collaboration.\nIl a toujours su être à l'écoute, comprendre rapidement mes besoins et les traduire en réalisations concrètes, tout en apportant ses propres idées pour enrichir les projets et aller plus loin que ce qui était initialement envisagé.\nJ'ai beaucoup apprécié sa proactivité, son implication et sa capacité à être force de proposition.\nC'est un vrai plaisir de travailler avec quelqu'un de professionnel et investi, que je recommande sans hésitation et avec qui je retravaillerais avec grand plaisir."}
 ]</script>
 <dialog class="pj-d" id="pj" aria-labelledby="pj-title">
   <div class="d-in">
@@ -585,7 +587,7 @@ lb.addEventListener('close', () => { if (lbOpener && document.body.contains(lbOp
 const RG = JSON.parse(document.getElementById('regards').textContent), rgd = $('#rg'); let rgOpener = null;
 const isTodo = s => /^\[.*\]$/.test(String(s).trim());
 $('#rg-list').innerHTML = RG.map((r, i) => `<article class="rg"><p class="who-n">${esc(r.nom)}</p><p class="who-f">${esc(r.fonction)}</p><blockquote class="${isTodo(r.extrait) ? 'todo' : ''}">${esc(r.extrait)}</blockquote><button type="button" class="link" data-rg="${i}">Lire le témoignage</button></article>`).join('');
-document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { const r = RG[+b.dataset.rg]; rgOpener = b; $('#rg-title').textContent = r.nom; $('#rg-k').textContent = r.fonction; const q = $('#rg-t'); q.textContent = r.texte; q.className = isTodo(r.texte) ? 'todo' : ''; rgd.showModal(); });
+document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { const r = RG[+b.dataset.rg]; rgOpener = b; $('#rg-title').textContent = r.nom; $('#rg-k').textContent = r.fonction; const q = $('#rg-t'); q.innerHTML = String(r.texte).split(/\n+/).map(s => `<p>${esc(s)}</p>`).join(''); q.className = isTodo(r.texte) ? 'todo' : ''; rgd.showModal(); });
 $('#rg-x').onclick = () => rgd.close();
 rgd.addEventListener('click', e => { if (e.target === rgd) rgd.close(); });
 rgd.addEventListener('close', () => { if (rgOpener) rgOpener.focus(); rgOpener = null; });
