@@ -586,7 +586,7 @@ lb.addEventListener('close', () => { if (lbOpener && document.body.contains(lbOp
 /* regards sur la collaboration */
 const RG = JSON.parse(document.getElementById('regards').textContent), rgd = $('#rg'); let rgOpener = null;
 const isTodo = s => /^\[.*\]$/.test(String(s).trim());
-$('#rg-list').innerHTML = RG.map((r, i) => `<article class="rg"><p class="who-n">${esc(r.nom)}</p><p class="who-f">${esc(r.fonction)}</p><blockquote class="${isTodo(r.extrait) ? 'todo' : ''}">${esc(r.extrait)}</blockquote><button type="button" class="link" data-rg="${i}">Lire le témoignage</button></article>`).join('');
+$('#rg-list').innerHTML = RG.map((r, i) => `<article class="rg"><p class="who-n">${esc(r.nom)}</p><p class="who-f">${esc(r.fonction)}</p><blockquote class="${isTodo(r.extrait) ? 'todo' : ''}">${esc(r.extrait)}</blockquote><button type="button" class="link" data-rg="${i}">Lire la suite</button></article>`).join('');
 document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { const r = RG[+b.dataset.rg]; rgOpener = b; $('#rg-title').textContent = r.nom; $('#rg-k').textContent = r.fonction; const q = $('#rg-t'); q.innerHTML = String(r.texte).split(/\n+/).map(s => `<p>${esc(s)}</p>`).join(''); q.className = isTodo(r.texte) ? 'todo' : ''; rgd.showModal(); });
 $('#rg-x').onclick = () => rgd.close();
 rgd.addEventListener('click', e => { if (e.target === rgd) rgd.close(); });
