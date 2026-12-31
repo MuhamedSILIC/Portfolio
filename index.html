@@ -26,7 +26,7 @@
   --ok:#2F7D5B;--warn:#B7791F;--hi:#B23A3A;--off:#9AA3AF;
   --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--wide:125%;--max:1160px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -58,7 +58,7 @@ p{margin:0}
 .brand{font-weight:800;font-stretch:var(--wide);font-size:16.5px;text-decoration:none;white-space:nowrap;margin-right:auto}
 .nav{display:flex;gap:22px}
 .nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--body);padding:6px 0;border-bottom:2px solid transparent}
-.nav a:hover,.nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--jaune)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--jaune)}
 .top .btn{min-height:40px;padding:0 14px;font-size:14px}
 .menu-btn{display:none}
 .menu-btn .bars{display:inline-block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
@@ -84,8 +84,22 @@ p{margin:0}
 .cover .btn.y{background:var(--jaune);color:var(--navy);border-color:var(--jaune)}
 
 /* sections */
-.sec{padding:64px 0}
+.sec{padding:56px 0}
+#experience,#shadowstats{padding:28px 0 44px}
+#experience .sec-h,#shadowstats .sec-h{margin-bottom:18px}
+#experience .exp-id h2,#shadowstats .exp-id h2{font-size:clamp(26px,2.4vw,32px)}
 .sec.paper{background:var(--paper)}
+[hidden]{display:none!important}
+[data-page]{min-height:calc(100vh - 60px - 220px)}
+.hub{padding:36px 0 48px;background:var(--paper)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px 20px 16px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--navy)}
+.tile-k{font-size:13.5px;font-weight:700;color:var(--steel)}
+.tile b{font-size:18px;font-weight:800;font-stretch:var(--wide);line-height:1.2}
+.tile-d{flex:1;font-size:14.5px;line-height:1.5;color:var(--body)}
+.tile-go{margin-top:6px;align-self:flex-start;font-size:14.5px;font-weight:700;text-decoration:underline;text-decoration-color:var(--jaune);text-decoration-thickness:3px;text-underline-offset:4px}
+[data-page] [tabindex="-1"]:is(h1,h2):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
 .arch-proj{margin-top:28px;border-top:1px solid var(--line)}
 .arch-proj summary{padding:18px 0;cursor:pointer;font-weight:800;font-size:17px;font-stretch:var(--wide);list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
 .arch-proj summary::-webkit-details-marker{display:none}
@@ -107,19 +121,24 @@ p{margin:0}
 .exp-id .ctx{margin-top:14px;font-size:16px;line-height:1.6;color:var(--body)}
 .exp-id .kv{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--body)}
 .exp-id .kv b{display:block;font-size:13.5px;font-weight:700;color:var(--steel);margin-bottom:2px}
+.env{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 0 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.env div{padding:12px 18px 13px 0}
+.env div+div{padding-left:18px;border-left:1px solid var(--line)}
+.env dt{font-size:13.5px;font-weight:700;color:var(--steel)}
+.env dd{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink)}
 .exp-id .conf{margin-top:12px;padding:0;border:0;font-size:13.5px;color:var(--muted)}
 .dom{border-top:2px solid var(--navy)}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.act{display:flex;flex-direction:column;padding:22px 24px 22px;border:1px solid var(--line);border-top:3px solid var(--navy);background:#fff}
+.act{display:flex;flex-direction:column;padding:16px 20px 18px;border:1px solid var(--line);border-top:3px solid var(--navy);background:#fff}
 .act-k{font-size:13.5px;font-weight:700;color:var(--steel)}
-.act h3{margin-top:4px;font-size:20px;font-weight:800}
-.act-d{margin-top:8px;font-size:15px;line-height:1.55;color:var(--body)}
-.act-steps{margin-top:16px;border-top:2px solid var(--navy)}
+.act h3{margin-top:2px;font-size:18px;font-weight:800}
+.act-d{margin-top:6px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.act-steps{margin-top:12px;border-top:2px solid var(--navy)}
 .act-steps details{border-bottom:1px solid var(--line)}
-.act-steps summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 6px 13px 0;cursor:pointer;list-style:none}
+.act-steps summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 6px 10px 0;cursor:pointer;list-style:none}
 .act-steps summary::-webkit-details-marker{display:none}
 .act-steps summary:hover{background:var(--paper)}
-.act-steps h4{margin:0;font-size:16px;font-weight:800;font-stretch:var(--wide);grid-column:1}
+.act-steps h4{margin:0;font-size:15px;font-weight:800;font-stretch:var(--wide);grid-column:1}
 .act-steps summary p{grid-column:1;font-size:14.5px;line-height:1.5;color:var(--body)}
 .act-steps .more{grid-column:2;grid-row:1/span 2;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--navy);white-space:nowrap}
 .act-steps .more::after{content:"";width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);margin-top:-5px;transition:transform .15s}
@@ -128,18 +147,18 @@ p{margin:0}
 .act-steps .body{padding:0 0 14px}
 .act-steps .body ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55;color:var(--body)}
 .act-steps .body li{margin:3px 0}
-.act-res{margin-top:auto;padding:16px 18px;background:var(--paper)}
-.act-steps+.act-res{margin-top:18px}
+.act-res{margin-top:auto;padding:12px 16px;background:var(--paper)}
+.act-steps+.act-res{margin-top:14px}
 .act.wide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 32px;align-items:start}
 .act.wide .act-head{grid-column:1/-1}
 .act.wide .act-steps{grid-column:1}
-.act.wide .act-res{grid-column:2;grid-row:2;margin-top:16px}
-.act.wide .act-res ul{flex-direction:column;gap:8px}
-.act-res h4{margin:0 0 8px;font-size:14.5px;font-weight:800;font-stretch:100%}
+.act.wide .act-res{grid-column:2;grid-row:2;margin-top:12px}
+.act.wide .act-res ul{flex-direction:column;gap:6px}
+.act-res h4{margin:0 0 6px;font-size:14.5px;font-weight:800;font-stretch:100%}
 .act-res ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--ink)}
 .act-res li{display:inline-flex;align-items:center;gap:8px}
 .act-res li::before{content:"";width:8px;height:8px;background:var(--jaune);flex:none}
-.act-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px;margin-top:20px}
+.act-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px;margin-top:14px}
 .act-foot .kv{margin:0;font-size:14.5px;color:var(--body)}
 .act-foot .kv b{margin-right:10px;font-size:13.5px;color:var(--steel)}
 .act-foot .conf{margin:0;padding:0;border:0;font-size:13.5px;color:var(--muted)}
@@ -148,7 +167,7 @@ p{margin:0}
 .exp-id .role span{display:block;color:var(--muted)}
 .regards{margin-top:36px}
 .regards>h3{font-size:18px;font-weight:800;margin-bottom:14px}
-.rg-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .rg{display:flex;flex-direction:column;padding:18px 20px 16px;border:1px solid var(--line);border-top:3px solid var(--navy);background:#fff}
 .rg .who-n{font-weight:800;font-size:15.5px;color:var(--ink)}
 .rg .who-f{margin-top:2px;font-size:14px;color:var(--muted)}
@@ -192,7 +211,7 @@ dialog.rg-d{width:min(640px,92vw);max-height:86vh;border:2px solid var(--navy);b
 /* projets */
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .pj{display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left;cursor:pointer;width:100%}
-.pj img{width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.pj img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:1px solid var(--line);background:#fff}
 .pj:hover img{border-color:var(--navy)}
 .pj .n{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--muted)}
 .pj h3{margin-top:4px;font-size:17.5px;font-weight:800;line-height:1.2}
@@ -248,7 +267,7 @@ footer.end .wrap{padding-top:18px;padding-bottom:18px}
 /* fenêtres */
 dialog{border:0;padding:0}
 dialog::backdrop{background:rgba(14,26,43,.65)}
-dialog.pj-d{width:min(1040px,94vw);max-height:90vh;border:2px solid var(--navy);background:#fff;color:var(--ink)}
+dialog.pj-d{width:min(1120px,95vw);max-height:90vh;border:2px solid var(--navy);background:#fff;color:var(--ink)}
 .d-in{display:flex;flex-direction:column;max-height:calc(90vh - 4px)}
 .d-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:22px 24px 16px;border-bottom:1px solid var(--line-2)}
 .d-h .k{font-size:14px;font-weight:700;color:var(--muted)}
@@ -257,6 +276,24 @@ dialog.pj-d{width:min(1040px,94vw);max-height:90vh;border:2px solid var(--navy);
 .x:hover{background:var(--navy);color:#fff}
 .d-b{overflow:auto;padding:22px 24px 28px}
 .d-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px}
+.m-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;align-items:start}
+.m-vis{margin:0}
+.m-main{display:block;width:100%;padding:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.m-main:hover{border-color:var(--navy)}
+.m-main img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.m-vis figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--muted)}
+.m-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.m-thumbs button{width:88px;height:56px;padding:3px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.m-thumbs button[aria-current="true"]{border:2px solid var(--navy)}
+.m-thumbs img{width:100%;height:100%;object-fit:contain}
+.m-side .kp{grid-template-columns:1fr;gap:8px}
+.m-side .kp div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 12px}
+.m-side .kp span{margin-top:0}
+.ctx-s{margin-top:8px!important;font-size:14px!important;color:var(--muted)!important}
+.m-side .reco{margin-top:12px!important;font-size:14.5px!important}
+.m-bottom{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;margin-top:22px;padding-top:4px;border-top:1px solid var(--line-2)}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+.files li{display:flex;align-items:center;gap:10px}
 .d-b h3{font-size:15px;font-weight:800;font-stretch:100%;margin:22px 0 8px}
 .d-b .d-grid>div>h3:first-child{margin-top:0}
 .d-b p{font-size:15.5px;line-height:1.6;color:var(--body)}
@@ -270,7 +307,7 @@ dialog.pj-d{width:min(1040px,94vw);max-height:90vh;border:2px solid var(--navy);
 .reco{padding:12px 14px;border-left:4px solid var(--jaune);background:var(--jaune-2)}
 ol.stp{margin:0;padding-left:20px;font-size:15px;line-height:1.55;color:var(--body)}
 ol.stp li{margin:4px 0}
-.files{width:100%;border-collapse:collapse;font-size:14.5px}
+
 .files td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line-2);vertical-align:middle}
 .files .ext{display:inline-block;min-width:46px;text-align:center;font-size:12.5px;font-weight:800;background:var(--paper);padding:2px 4px}
 .files a{font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-color:var(--jaune);text-decoration-thickness:3px;text-underline-offset:3px}
@@ -296,6 +333,12 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   .nav a:last-child{border-bottom:0}
   .menu-btn{display:inline-flex}
   .cover .wrap{grid-template-columns:1fr;gap:32px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .env{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .env div,.env div+div{padding:12px 16px 12px 0;border-left:0}
+  .env div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .env div:nth-child(n+3){border-top:1px solid var(--line)}
+  .env div:last-child{grid-column:1/-1}
   .exp{grid-template-columns:1fr;gap:24px}
   .rg-list{grid-template-columns:1fr;gap:14px}
   .acts{grid-template-columns:1fr;gap:20px}
@@ -317,11 +360,15 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   .dom summary .more{grid-column:1;grid-row:auto;margin-top:4px}
   .others{grid-template-columns:1fr}
   .pgrid{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr;gap:12px}
+  .env{grid-template-columns:1fr}
+  .env div,.env div+div,.env div:nth-child(even){padding:10px 0;border-left:0}
+  .env div+div{border-top:1px solid var(--line)}
   .diff dl div{grid-template-columns:1fr}
   .edu summary{grid-template-columns:1fr}
   .edu .body{padding-left:0}
   .contact .wrap{grid-template-columns:1fr}
-  .d-grid,.kp{grid-template-columns:1fr}
+  .d-grid,.kp,.m-top,.m-bottom{grid-template-columns:1fr}
   dialog.pj-d{width:100%;max-width:100%;height:100%;max-height:100%;border:0}
   .d-in{max-height:100%;height:100%}
   .d-b{flex:1}
@@ -336,9 +383,9 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Muhamed Silic</a>
+    <a class="brand" href="#accueil">Muhamed Silic</a>
     <nav class="nav" id="nav" aria-label="Sections">
-      <a href="#experience">Expérience</a><a href="#shadowstats">Entrepreneuriat</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+      <a href="#accueil" data-nav="accueil">Accueil</a><a href="#alternance" data-nav="alternance">Alternance</a><a href="#entrepreneuriat" data-nav="entrepreneuriat">Entrepreneuriat</a><a href="#projets" data-nav="projets">Projets</a><a href="#formation" data-nav="formation">Formation</a><a href="#contact">Contact</a>
     </nav>
     <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
     <a class="btn y" href="cv/CV_Muhamed_Silic.pdf" target="_blank" rel="noopener">CV</a>
@@ -346,6 +393,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
 </header>
 
 <main id="main">
+<div data-page="accueil">
 <section class="cover" id="top" aria-labelledby="t-cover">
   <div class="wrap">
     <div>
@@ -353,7 +401,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
       <h1 id="t-cover">Portfolio Data &amp; BI</h1>
       <p class="lead">Expériences professionnelles, projets et parcours académique.</p>
       <div class="acts">
-        <a class="btn y" href="#experience">Voir mes réalisations</a>
+        <a class="btn y" href="#alternance">Voir mes réalisations</a>
         <a class="btn" href="cv/CV_Muhamed_Silic.pdf" target="_blank" rel="noopener">Télécharger le CV</a>
         <a class="btn" href="#contact">Me contacter</a>
       </div>
@@ -367,49 +415,66 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   </div>
 </section>
 
-<section class="sec" id="experience" aria-labelledby="t-xp">
+<section class="sec hub" aria-labelledby="t-hub">
+  <div class="wrap">
+    <h2 id="t-hub" class="sr">Parcourir le portfolio</h2>
+    <div class="tiles">
+      <a class="tile" href="#alternance"><span class="tile-k">Alternance</span><b>Deliver Up</b><span class="tile-d">Reporting interne du support et solutions BI des clients.</span><span class="tile-go">Découvrir</span></a>
+      <a class="tile" href="#entrepreneuriat"><span class="tile-k">Entrepreneuriat</span><b>ShadowStats</b><span class="tile-d">Une solution d'analyse de la performance pour le football.</span><span class="tile-go">Découvrir</span></a>
+      <a class="tile" href="#projets"><span class="tile-k">Projets</span><b>Projets de formation</b><span class="tile-d">Power BI, analyse de données, statistiques et Machine Learning.</span><span class="tile-go">Découvrir</span></a>
+      <a class="tile" href="#formation"><span class="tile-k">Formation</span><b>Parcours</b><span class="tile-d">Psychologie, sciences cognitives, puis Data Analyst.</span><span class="tile-go">Découvrir</span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="sec" id="experience" data-page="alternance" aria-labelledby="t-xp">
   <div class="wrap">
     <div class="sec-h exp-id">
       <div><span class="k">Expérience professionnelle</span><h2 id="t-xp">Deliver Up</h2><p class="role"><b>Data Analyst BI en alternance</b><span>Février 2025 à aujourd'hui, Dijon</span></p></div>
-      <p class="ctx">Deux activités complémentaires : l'industrialisation du reporting interne du support, et le déploiement des solutions BI fournies aux clients, des entreprises de livraison.</p>
+      <p class="ctx">Deliver Up, entreprise basée à Dijon, aide les distributeurs d'énergie à numériser leurs livraisons. Ses logiciels équipent les camions, suivent les tournées en temps réel, tracent les produits livrés et analysent la performance.</p>
     </div>
+    <dl class="env" aria-label="L'environnement de l'alternance">
+      <div><dt>Secteur</dt><dd>Logiciels pour la distribution d'énergie (fioul, gaz, carburants)</dd></div>
+      <div><dt>Clients</dt><dd>Distributeurs d'énergie</dd></div>
+      <div><dt>Mon équipe</dt><dd>Équipe data, avec Christelle Troussard, data scientist et ma tutrice</dd></div>
+      <div><dt>Mes interlocuteurs</dt><dd>Le service support, la direction et les clients qui utilisent les rapports</dd></div>
+      <div><dt>Mon rôle</dt><dd>Data Analyst BI : du reporting interne aux rapports Power BI des clients</dd></div>
+    </dl>
     <div class="acts">
       <article class="act" aria-labelledby="t-a1">
-        <span class="act-k">Pilotage interne</span>
-        <h3 id="t-a1">Industrialisation du reporting support</h3>
-        <p class="act-d">Une étude de cas, du constat de départ à la solution en production.</p>
+        <div class="act-head"><span class="act-k">Pilotage interne</span><h3 id="t-a1">Industrialisation du reporting support</h3></div>
         <div class="act-steps">
           <details>
-            <summary><h4>La problématique</h4><p>La responsable du support rassemblait et retravaillait à la main des données de plusieurs outils pour présenter ses indicateurs au comité de direction.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Données dispersées entre plusieurs sources.</li><li>Manipulations manuelles récurrentes.</li><li>Indicateurs à consolider et à vérifier.</li><li>Reporting à actualiser régulièrement.</li></ul></div>
+            <summary><h4>La problématique</h4><p>Les chiffres du support étaient rassemblés à la main, depuis plusieurs outils, avant chaque comité de direction.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Données dispersées entre plusieurs sources.</li><li>Consolidation et vérification manuelles, à refaire à chaque fois.</li></ul></div>
           </details>
           <details>
-            <summary><h4>La réflexion</h4><p>Comment centraliser ces données et automatiser leur exploitation, avec l'environnement Power BI déjà en place ?</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Analyse du processus de reporting existant et de ses sources de données.</li><li>Définition des indicateurs avec la responsable du support.</li><li>Appui sur les licences et l'infrastructure existantes.</li><li>Choix d'une architecture décisionnelle adaptée.</li><li>Choix des formats de restitution : rapport interactif pour le support, rapport hebdomadaire pour la direction.</li><li>Fiabilité et maintenance anticipées dès la conception.</li></ul></div>
+            <summary><h4>La réflexion</h4><p>Centraliser et automatiser, en s'appuyant sur l'environnement Power BI déjà en place.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Analyse du processus existant et des sources de données.</li><li>Indicateurs définis avec la responsable du support.</li><li>Un rapport interactif pour le support, un rapport hebdomadaire pour la direction.</li><li>Fiabilité et maintenance prévues dès la conception.</li></ul></div>
           </details>
           <details>
-            <summary><h4>La solution</h4><p>Une chaîne décisionnelle automatisée qui centralise, fiabilise et restitue les données du support dans Power BI.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Flux ETL et chargements incrémentaux.</li><li>Centralisation et modélisation des données dans un Data Warehouse.</li><li>Contrôles qualité et rapprochement avec les sources.</li><li>Construction des indicateurs et des rapports Power BI.</li><li>Production et diffusion automatisées du reporting hebdomadaire.</li><li>Supervision des traitements et documentation technique.</li><li>Formation de la responsable du support.</li></ul></div>
+            <summary><h4>La solution</h4><p>Une chaîne décisionnelle automatisée, de la collecte des données jusqu'au rapport.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Flux ETL incrémentaux et Data Warehouse modélisé en étoile.</li><li>Contrôles qualité et rapprochement avec les sources.</li><li>Rapports Power BI et reporting hebdomadaire diffusé automatiquement.</li><li>Supervision, documentation et formation de la responsable du support.</li></ul></div>
           </details>
         </div>
-        <div class="act-res"><h4>Résultats et apports</h4><ul><li>Données centralisées</li><li>Indicateurs fiabilisés</li><li>Reporting automatisé</li><li>Pilotage opérationnel amélioré</li><li>Service support autonome dans l'usage de ses rapports</li></ul></div>
+        <div class="act-res"><h4>Résultats et apports</h4><ul><li>Données centralisées</li><li>Indicateurs fiabilisés</li><li>Reporting automatisé</li><li>Service support autonome</li></ul></div>
       </article>
       <article class="act" aria-labelledby="t-a2">
-        <span class="act-k">Clients externes</span>
-        <h3 id="t-a2">Déploiement et exploitation BI</h3>
-        <p class="act-d">Mise en place, bon fonctionnement et prise en main des rapports Power BI des clients : tournées, livraisons, chauffeurs, kilomètres.</p>
+        <div class="act-head"><span class="act-k">Clients externes</span><h3 id="t-a2">Déploiement et exploitation BI</h3></div>
+        <p class="act-d">Rapports Power BI des clients, distributeurs d'énergie : tournées, livraisons, chauffeurs, kilomètres.</p>
         <div class="act-steps">
           <details>
-            <summary><h4>Déploiement</h4><p>Mise en place de l'environnement décisionnel des nouveaux clients.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Intégration des données du client.</li><li>Mise en place des rapports et de leurs connexions aux données.</li><li>Configuration des actualisations.</li><li>Vérification du bon fonctionnement avant la mise à disposition.</li></ul></div>
+            <summary><h4>Déploiement</h4><p>Mise en service des rapports des nouveaux clients, de l'intégration des données aux actualisations.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Intégration des données du client et connexion des rapports.</li><li>Configuration des actualisations, vérifications avant mise à disposition.</li></ul></div>
           </details>
           <details>
-            <summary><h4>Supervision et maintenance</h4><p>Surveillance des traitements et correction des anomalies, pour assurer la continuité du reporting.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Suivi des actualisations et des traitements.</li><li>Diagnostic des erreurs et recherche de leur origine.</li><li>Correction des anomalies techniques et des incohérences de données.</li><li>Maintenance et évolution des rapports existants.</li></ul></div>
+            <summary><h4>Supervision et maintenance</h4><p>Suivi des actualisations, diagnostic et correction des anomalies.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Recherche de l'origine des erreurs, techniques ou de données.</li><li>Maintenance et évolution des rapports existants.</li></ul></div>
           </details>
           <details>
-            <summary><h4>Accompagnement des utilisateurs</h4><p>Présentation des rapports et accompagnement des nouveaux utilisateurs dans leur prise en main.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Animation des sessions de prise en main.</li><li>Présentation des fonctionnalités et des indicateurs.</li><li>Formation à la navigation, aux filtres et aux extractions.</li><li>Réponse aux questions des utilisateurs.</li><li>Conception d'une page de questions et réponses pour faciliter la lecture des rapports, en cours.</li></ul></div>
+            <summary><h4>Accompagnement</h4><p>Démonstrations et prises en main des rapports avec les utilisateurs.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Présentation des indicateurs et des fonctionnalités.</li><li>Formation à la navigation, aux filtres et aux extractions.</li><li>Conception d'une page de questions et réponses pour faciliter la lecture, en cours.</li></ul></div>
           </details>
         </div>
         <div class="act-res"><h4>Résultats et apports</h4><ul><li>Déploiements opérationnels</li><li>Incidents diagnostiqués et corrigés</li><li>Prise en main accompagnée</li><li>Utilisateurs autonomes</li></ul></div>
@@ -417,7 +482,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
     </div>
     <div class="act-foot">
       <p class="kv"><b>Technologies</b>SQL, PostgreSQL, Talend, Power BI, DAX, Power Query, Report Builder, Python</p>
-      <p class="conf">Présentation volontairement synthétique, par confidentialité.</p>
+      <p class="conf">Réalisations professionnelles non illustrées, par confidentialité.</p>
     </div>
     <div class="regards" aria-labelledby="t-rg">
       <h3 id="t-rg">Regards sur notre collaboration</h3>
@@ -426,26 +491,33 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   </div>
 </section>
 
-<section class="sec paper" id="shadowstats" aria-labelledby="t-ss">
+<section class="sec paper" id="shadowstats" data-page="entrepreneuriat" aria-labelledby="t-ss">
   <div class="wrap">
     <div class="sec-h exp-id">
       <div><span class="k">Entrepreneuriat</span><h2 id="t-ss">ShadowStats</h2><p class="role"><b>Cofondateur et directeur général</b><span>Depuis mai 2026</span></p></div>
-      <p class="ctx">Start-up qui aide des clubs de football semi-professionnels à suivre la performance de leurs joueurs. J'y suis responsable de la data et de la technique.</p>
+      <p class="ctx">Joueur de football de 5 à 24 ans, j'ai cofondé ShadowStats après des discussions entre amis. Notre idée : aider les clubs semi-professionnels à suivre la performance de leurs joueurs. J'y suis responsable de la data et de la technique.</p>
     </div>
+    <dl class="env" aria-label="Le projet ShadowStats">
+      <div><dt>Origine</dt><dd>Une idée née entre amis, tous passionnés de football</dd></div>
+      <div><dt>Mon lien au foot</dt><dd>Joueur de 5 à 24 ans</dd></div>
+      <div><dt>Clients</dt><dd>Clubs de football semi-professionnels</dd></div>
+      <div><dt>Mon rôle</dt><dd>Cofondateur, responsable de la data et de la technique</dd></div>
+      <div><dt>Organisation</dt><dd>Projet mené en parallèle de l'alternance</dd></div>
+    </dl>
     <article class="act wide" aria-labelledby="t-s1">
       <div class="act-head"><span class="act-k">Étude de cas</span><h3 id="t-s1">Analyse de la performance sportive</h3></div>
       <div class="act-steps">
           <details>
-            <summary><h4>La problématique</h4><p>Les clubs semi-professionnels ont peu de moyens financiers, humains et techniques pour collecter et exploiter les données de performance de leurs joueurs.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Des solutions professionnelles difficiles à financer.</li><li>Peu de personnes disponibles pour analyser les données.</li><li>Un manque de temps et d'expertise spécialisée.</li><li>Un besoin d'informations directement utilisables par les staffs.</li></ul></div>
+            <summary><h4>La problématique</h4><p>Les clubs semi-professionnels manquent de moyens pour exploiter les données de performance de leurs joueurs.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Solutions professionnelles difficiles à financer.</li><li>Peu de temps et d'expertise pour analyser les données.</li></ul></div>
           </details>
           <details>
-            <summary><h4>La réflexion</h4><p>Comment rendre l'analyse de la performance accessible à ces clubs, en conciliant pertinence scientifique, simplicité d'utilisation et viabilité économique ?</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Analyse du marché et des solutions existantes.</li><li>Échanges avec les staffs pour comprendre leurs besoins.</li><li>Étude de la littérature scientifique et choix des indicateurs utiles aux entraîneurs.</li><li>Priorisation des fonctionnalités selon leur utilité.</li><li>Arbitrages entre coûts, délais et contraintes techniques, décidés avec mes associés.</li><li>Automatisation et déploiement multi-clubs pensés dès le départ.</li></ul></div>
+            <summary><h4>La réflexion</h4><p>Rendre l'analyse accessible : pertinente, simple à utiliser et économiquement viable.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Analyse du marché et échanges avec les staffs.</li><li>Indicateurs choisis à partir de la littérature scientifique.</li><li>Priorités, coûts et délais arbitrés avec mes associés.</li></ul></div>
           </details>
           <details>
-            <summary><h4>La solution</h4><p>Une solution d'analyse automatisée, conçue pour les ressources et les besoins des clubs semi-professionnels.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
-            <div class="body"><ul><li>Conception de l'architecture data.</li><li>Développement de l'acquisition et de la transformation des données, avec contrôles qualité.</li><li>Développement des méthodes de calcul et d'analyse.</li><li>Production automatisée des supports d'aide à la décision.</li><li>Déploiement auprès des clubs, formation et accompagnement des staffs.</li><li>Amélioration continue à partir des retours des utilisateurs.</li><li>Le matériel de collecte est géré par mon associé.</li></ul></div>
+            <summary><h4>La solution</h4><p>Une solution d'analyse automatisée, adaptée aux ressources des clubs.</p><span class="more"><span class="m-closed">Approfondir</span><span class="m-open">Réduire</span></span></summary>
+            <div class="body"><ul><li>Architecture data, acquisition et transformation des données, contrôles qualité.</li><li>Production automatisée des supports d'aide à la décision.</li><li>Déploiement, formation des staffs et amélioration à partir de leurs retours.</li><li>Le matériel de collecte est géré par mon associé.</li></ul></div>
           </details>
       </div>
       <div class="act-res"><h4>Résultats et apports</h4><ul><li>2 clubs clients</li><li>Plus de 30 joueurs suivis</li><li>Solution opérationnelle en conditions réelles</li><li>Traitements automatisés</li><li>Aide à la décision pour les staffs</li></ul></div>
@@ -453,7 +525,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   </div>
 </section>
 
-<section class="sec" id="projets" aria-labelledby="t-pj">
+<section class="sec" id="projets" data-page="projets" aria-labelledby="t-pj">
   <div class="wrap">
     <div class="sec-h">
       <div><span class="k">Projets</span><h2 id="t-pj">Projets de formation sélectionnés</h2></div>
@@ -467,7 +539,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   </div>
 </section>
 
-<section class="sec paper" id="parcours" aria-labelledby="t-pa">
+<section class="sec paper" id="parcours" data-page="formation" aria-labelledby="t-pa">
   <div class="wrap">
     <div class="sec-h">
       <div><span class="k">Parcours</span><h2 id="t-pa">Formation</h2></div>
@@ -494,7 +566,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
         <div><dt>Rigueur scientifique</dt><dd>La démarche expérimentale et les statistiques m'ont appris à vérifier un résultat avant de le présenter.</dd></div>
       </dl>
     </div>
-    <p class="langs">Français et serbe (langues maternelles), anglais (C1).</p>
+    <p class="langs">Français et serbe (langues maternelles), anglais professionnel.</p>
   </div>
 </section>
 
@@ -516,10 +588,9 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
     <div class="d-b"><blockquote id="rg-t"></blockquote></div>
   </div>
 </dialog>
-<!-- Témoignages : remplacer les textes entre crochets. "extrait" s'affiche sur la carte, "texte" dans la fenêtre. -->
+<!-- Témoignages : remplacer les textes entre crochets. "extrait" s'affiche sur la carte, "texte" dans la fenêtre « Lire la suite » (laisser "texte" vide pour un témoignage court affiché en entier). -->
 <script id="regards" type="application/json">[
-  {"nom": "[Prénom Nom]", "fonction": "Directeur technique, Deliver Up", "extrait": "[Extrait du témoignage, à venir]", "texte": "[Témoignage intégral, à venir]"},
-  {"nom": "[Prénom Nom]", "fonction": "Tutrice d'alternance, Data Scientist, Deliver Up", "extrait": "[Extrait du témoignage, à venir]", "texte": "[Témoignage intégral, à venir]"},
+  {"nom": "Christelle Troussard", "fonction": "Data Scientist et tutrice d'alternance, Deliver Up", "extrait": "Très à l’aise sur l’écoute métier et la restitution en démo, il met l’écosystème Power BI au service de reportings clairs et exploitables par les utilisateurs.", "texte": ""},
   {"nom": "Cindy Lami", "fonction": "Responsable du support, Deliver Up", "extrait": "Au-delà de ses compétences techniques, j'ai particulièrement apprécié la qualité de nos échanges, sa disponibilité et la fluidité de notre collaboration.", "texte": "J'ai eu beaucoup de plaisir à travailler avec Muhamed sur différents projets.\nAu-delà de ses compétences techniques, j'ai particulièrement apprécié la qualité de nos échanges, sa disponibilité et la fluidité de notre collaboration.\nIl a toujours su être à l'écoute, comprendre rapidement mes besoins et les traduire en réalisations concrètes, tout en apportant ses propres idées pour enrichir les projets et aller plus loin que ce qui était initialement envisagé.\nJ'ai beaucoup apprécié sa proactivité, son implication et sa capacité à être force de proposition.\nC'est un vrai plaisir de travailler avec quelqu'un de professionnel et investi, que je recommande sans hésitation et avec qui je retravaillerais avec grand plaisir."}
 ]</script>
 <dialog class="pj-d" id="pj" aria-labelledby="pj-title">
@@ -533,7 +604,7 @@ dialog.lb::backdrop{background:rgba(10,16,26,.94)}
   <div class="lb-in"><div class="lb-img"><img id="lb-img" alt=""></div><div class="lb-bar"><span id="lb-cap"></span><span style="display:flex;gap:8px"><button class="btn" id="lb-prev" type="button">Précédent</button><button class="btn" id="lb-next" type="button">Suivant</button><button class="btn" id="lb-x" type="button">Fermer</button></span></div></div>
 </dialog>
 
-<script id="data" type="application/json">{"featured":[{"id":"p7","img":0,"skill":"Power BI","line":"Un tableau de bord qui montre à trois niveaux de direction les projets qui dérapent en coût, en délai ou en livrables.","res":"<b>Alerte dès 15 % d'écart<\/b> entre prévu et réel, et un accès aux données adapté à chaque niveau de direction."},{"id":"p10","img":0,"skill":"Aide à la décision","line":"Quels pays une ONG doit-elle aider en priorité, et avec quel type d'intervention ?","res":"<b>181 pays<\/b> répartis en trois types d'intervention, <b>5 pays prioritaires<\/b> recommandés."},{"id":"p12","img":4,"skill":"Statistiques et Machine Learning","line":"Reconnaître un faux billet à partir de six mesures, sans bloquer de vrais billets.","res":"<b>97 faux sur 100<\/b> détectés sur le jeu de test, aucun vrai billet bloqué."}],"projects":[{"id":"p2","num":2,"folder":"P02-analyse-ventes-ecommerce","tech":["tableur","clean"],"images":[{"f":"ca-categories.webp"},{"f":"ventes-visites.webp"},{"f":"conversion.webp"},{"f":"temps-panier.webp"}],"deliverables":[{"f":"SILIC_Muhamed_1_Rapport_Mensuel.pdf"},{"f":"SILIC_Muhamed_2_clients_affilies_032025.xlsx"}],"fr":{"title":"Analyse des ventes d'un e-commerce","date":"Mars 2025","ctx":"LGM, site marchand en pleine transition d'offre","question":"Le chiffre d'affaires recule depuis l'arrêt du high-tech : est-ce un problème de trafic, de conversion ou d'offre ?","bref":"J'ai cherché pourquoi les ventes d'un site marchand reculaient : les visites augmentent, mais le parcours d'achat freine les commandes.","card":{"v":"83 € / 33 €","t":"panier moyen selon que la visite est longue ou courte"},"reco":"Agir sur le parcours d'achat et l'expérience utilisateur plutôt que sur l'acquisition de trafic.","kpis":[["204,7 k€","de CA affilié analysé sur 6 mois"],["×1,8","croissance mensuelle du CA alimentaire"],["83 € / 33 €","panier moyen, sessions longues contre courtes"]],"steps":["Consolidation des ventes par catégorie et par mois","Tableaux croisés dynamiques par client et par catégorie","Analyse du taux de conversion et du lien visites / ventes","Lecture du temps passé sur le site face au montant du panier","Recommandations orientées expérience utilisateur"],"caps":["Répartition du chiffre d'affaires par catégorie : le high-tech disparaît au profit de l'alimentaire.","Les visites décollent, les ventes suivent à peine.","Taux de conversion en baisse continue.","Plus la session est longue, plus le panier est élevé."],"dl":["Rapport mensuel de performance","Classeur d'analyse (TCD et graphiques)"],"chart":{"title":"CA mensuel des clients affiliés par catégorie (€)","rows":["Sept.","Oct.","Nov.","Déc.","Janv.","Févr."],"series":["Nourriture","Biens de conso.","High-tech"],"modes":["Montants","Parts"],"unit":"€"}}},{"id":"p3","num":3,"folder":"P03-base-de-donnees-sql-assurance","tech":["sql","model","clean"],"images":[{"f":"schema.webp"},{"f":"dictionnaire.webp"},{"f":"requetes.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_Document_Technique_042025.pdf"},{"f":"Silic_Muhamed_2_Liste_Analyses_042025.pdf"},{"f":"Silic_Muhamed_3_Methodologie_042025.pdf"}],"fr":{"title":"Base de données et requêtes SQL pour un assureur","date":"Avril 2025","ctx":"Assureur habitation souhaitant mieux connaître son marché","question":"Comment structurer les contrats et le référentiel géographique pour répondre rapidement aux questions du métier ?","bref":"J'ai créé la base de données d'un assureur et les requêtes SQL qui répondent aux questions du métier.","card":{"v":"30 335","t":"contrats intégrés et vérifiés dans la nouvelle base de données"},"reco":null,"kpis":[["30 335","contrats chargés"],["38 916","communes après nettoyage"],["12","requêtes d'analyse"]],"steps":["Exploration des deux jeux de données et dictionnaire des données","Schéma relationnel corrigé sous dbdiagram.io","Script SQL de création (clés primaires, clé étrangère, ON DELETE CASCADE)","Nettoyage et import, contrôle du nombre de lignes","Douze requêtes d'analyse documentées avec leurs résultats"],"caps":["Schéma relationnel : communes et contrats reliés par une clé étrangère.","Extrait du dictionnaire des données.","Requêtes et résultats dans pgAdmin 4."],"dl":["Document technique (dictionnaire, schéma, script SQL)","Liste des requêtes et résultats","Présentation méthodologique"]}},{"id":"p4","num":4,"folder":"P04-etude-sante-publique-fao","tech":["python","pandas","viz","clean","rgpd"],"images":[{"f":"dispo-interieure.webp"},{"f":"cereales.webp"},{"f":"aide-alimentaire.webp"},{"f":"top10-sous-nutrition.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_notebook_052025.ipynb"},{"f":"Silic_Muhamed_2_notebook-pdf_052025.pdf"},{"f":"Silic_Muhamed_3_presentation_052025.pdf"},{"f":"Silic_Muhamed_3_presentation_052025.pptx"}],"fr":{"title":"Étude de santé publique sur la sous-nutrition","date":"Mai 2025","ctx":"Étude pour la FAO, à partir de ses données publiques de 2013 à 2017.","question":"La faim dans le monde est-elle un problème de quantité de nourriture ou de répartition ?","bref":"Avec les données de la FAO, j'ai montré que la faim dans le monde est un problème de répartition, pas de quantité de nourriture.","card":{"v":"9,3 Md","t":"de personnes auraient pu être nourries avec la disponibilité alimentaire de 2017"},"reco":null,"kpis":[["536,7 M","personnes sous-alimentées en 2017 (7,1 %)"],["9,3 Md","personnes nourrissables en théorie"],["83 %","du manioc thaïlandais exporté"]],"steps":["Fusion des fichiers par pays et par année, harmonisation des unités","Proportion de personnes sous-alimentées en 2017","Nombre théorique de personnes nourrissables (toutes denrées, puis végétaux seuls)","Répartition des usages de la disponibilité intérieure","Classements par pays et focus sur la Thaïlande"],"caps":["Moins de la moitié de la disponibilité intérieure va à l'alimentation humaine.","Usage des principales céréales entre alimentation humaine et animale.","Évolution de l'aide alimentaire pour les cinq premiers bénéficiaires.","Les dix pays les plus touchés par la sous-nutrition en 2017."],"dl":["Notebook d'analyse","Notebook au format PDF","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Usage de la disponibilité intérieure mondiale en 2017 (%)","rows":["Alimentation humaine","Traitement industriel","Alimentation animale","Autres usages","Pertes","Semences"],"series":["Part"],"modes":null,"unit":"%"}}},{"id":"p5","num":5,"folder":"P05-base-de-donnees-immobiliere","tech":["sql","model","rgpd","clean"],"images":[{"f":"schema.webp"},{"f":"dictionnaire.webp"},{"f":"requete-prix-m2.webp"},{"f":"requete-transactions.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_dictionnaire_de_donnees_072025.xlsx"},{"f":"Silic_Muhamed_2_support_presentation_072025.pdf"},{"f":"Silic_Muhamed_2_support_presentation_072025.pptx"}],"fr":{"title":"Base de données immobilière","date":"Juillet 2025","ctx":"Laplace Immo, projet DATA Immo","question":"Comment exploiter les ventes immobilières de 2020 pour aider les agences régionales à conseiller leurs clients ?","bref":"J'ai créé une base de données des ventes immobilières de 2020 pour aider des agences à conseiller leurs clients.","card":{"v":"31 378","t":"appartements vendus au 1er semestre 2020, analysés par territoire et par taille de bien"},"reco":null,"kpis":[["31 378","appartements vendus au 1er semestre 2020"],["3 745 €","prix moyen du m² d'une maison en Île-de-France"],["−12,4 %","prix au m² d'un 3 pièces par rapport à un 2 pièces"]],"steps":["Dictionnaire de données avec règles de gestion","Schéma relationnel normalisé à cinq tables","Création de la base et chargement des données","Point de conformité RGPD","Douze requêtes métier (agrégats, FILTER, fenêtres, classements)"],"caps":["Schéma relationnel normalisé.","Extrait du dictionnaire de données.","Les dix départements où le mètre carré est le plus cher.","Communes de plus de 10 000 habitants avec le plus de transactions pour 1 000 habitants."],"dl":["Dictionnaire de données","Présentation et requêtes (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Prix moyen au m² des appartements selon la taille (€)","rows":["2 pièces","3 pièces"],"series":["Prix au m²"],"modes":null,"unit":"€"}}},{"id":"p6","num":6,"folder":"P06-gestion-donnees-boutique","tech":["python","pandas","viz","clean","stats"],"images":[{"f":"marge-type.webp"},{"f":"correlations.webp"},{"f":"boxplot-prix.webp"},{"f":"histo-outliers.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_notebook_092025.ipynb"},{"f":"Silic_Muhamed_2_presentation_092025.pdf"},{"f":"Silic_Muhamed_2_presentation_092025.pptx"}],"fr":{"title":"Gestion des données d'une boutique en ligne","date":"Septembre 2025","ctx":"BottleNeck, caviste en ligne","question":"Comment réconcilier l'ERP et le site web pour fiabiliser le suivi des ventes, des stocks et des marges ?","bref":"J'ai fiabilisé les données d'un caviste en ligne pour suivre correctement ses ventes, ses stocks et ses marges.","card":{"v":"61 %","t":"du catalogue réalise 80 % du chiffre d'affaires du caviste"},"reco":null,"kpis":[["61 %","du catalogue fait 80 % du CA"],["298,6 k€","de stock valorisé"],["35","prix d'achat atypiques identifiés"]],"steps":["Diagnostic de qualité des trois fichiers","Nettoyage (prix négatifs, doublons de SKU, statuts de stock)","Jointure ERP / site web via la table de liaison","Détection des prix atypiques (z-score, IQR)","Analyse du CA (Pareto), des stocks, des marges et des corrélations"],"caps":["Taux de marge moyen par type de produit : cognac et whisky en tête, champagne en bas.","Matrice de corrélation entre prix, stock, ventes et marge.","Distribution des prix d'achat et valeurs atypiques.","Seuil haut de l'écart interquartile."],"dl":["Notebook d'analyse","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Corrélation avec le nombre de ventes","rows":["Prix de vente","Prix d'achat","Stock","Taux de marge"],"series":["Coefficient"],"modes":null,"unit":""}}},{"id":"p7","num":7,"folder":"P07-dashboard-pilotage-projets","tech":["powerbi","dax","model","clean"],"images":[{"f":"modele-etoile.webp"},{"f":"user-stories.webp"},{"f":"power-query.webp"}],"deliverables":[{"f":"Silic_Muhamed_tableau_de_bord_112025.pbix"}],"fr":{"title":"Tableau de bord de pilotage de projets","date":"Novembre 2025","ctx":"SANITORAL, projets IT et marketing à l'international","question":"Comment permettre à trois niveaux de direction de repérer d'un coup d'œil les projets qui dérapent en coût, en durée ou en livrables ?","bref":"J'ai créé un tableau de bord qui signale à la direction les projets qui dépassent leur budget, leurs délais ou leurs livrables.","card":{"v":"15 %","t":"d'écart entre prévu et réel déclenche une alerte sur le coût, la durée ou les livrables"},"reco":null,"kpis":[["15 %","seuil d'alerte sur coût, durée et livrables"],["3","rôles de sécurité (DG, DR, DP)"],["2","types de données comparées : réel et prévisionnel"]],"steps":["User stories par profil utilisateur","Préparation des sept tables sous Power Query","Modèle en étoile : faits réels et prévisionnels, dimensions projet, pays, phase","Mesures DAX d'écart et indicateurs d'alerte","Pages : carte des alertes, KPI, Gantt, infobulles, Q&A","Sécurité au niveau des lignes et guide de mise à jour"],"caps":["Modèle de données en étoile.","User stories rédigées pour les trois profils de direction.","Préparation des données sous Power Query."],"dl":["Rapport Power BI (.pbix)"]}},{"id":"p8","num":8,"folder":"P08-index-egalite-femmes-hommes","tech":["knime","clean","rgpd"],"images":[{"f":"workflow-knime.webp"},{"f":"score.webp"},{"f":"remuneration.webp"},{"f":"promotions.webp"}],"deliverables":[{"f":"SILIC_Muhamed_1_workflow_knime.knwf"},{"f":"SILIC_Muhamed_2_fichiercsv.csv"},{"f":"Silic_Muhamed_3_Fichier_Presentation.pdf"},{"f":"Silic_Muhamed_3_Fichier_Presentation.pptx"}],"fr":{"title":"Index de l'égalité femmes-hommes","date":"Janvier 2026","ctx":"Entreprise de 256 salariés soumise à l'Index égalité","question":"Quel est le score de l'entreprise sur les cinq indicateurs réglementaires de l'Index égalité professionnelle ?","bref":"J'ai calculé l'Index égalité femmes-hommes d'une entreprise de 256 salariés, en anonymisant les données dès le départ.","card":{"v":"93 / 100","t":"score de l'entreprise à l'Index égalité"},"reco":"Le seul point faible de l'entreprise est la parité parmi les vingt plus hautes rémunérations : c'est le levier prioritaire.","kpis":[["93 / 100","score à l'Index égalité"],["2,15 %","écart de rémunération moyen"],["22 / 22","promotions femmes / hommes"]],"steps":["Jointure des trois fichiers RH","Minimisation des données personnelles (RGPD)","Calcul des promotions, rémunérations et augmentations par genre et tranche d'âge","Augmentations au retour de congé maternité","Barème officiel et score global"],"caps":["Workflow KNIME de préparation et de calcul.","Score par indicateur.","Salaire moyen par genre et tranche d'âge.","Promotions par genre et tranche d'âge."],"dl":["Workflow KNIME (.knwf)","Fichier anonymisé (CSV)","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Points obtenus par indicateur","rows":["Écart de rémunération","Écart d'augmentations","Écart de promotions","Retour de congé maternité","Parité des 20 plus hauts salaires"],"series":["Obtenu","Maximum"],"modes":null,"unit":"pts"}}},{"id":"p9","num":9,"folder":"P09-analyse-ventes-librairie","tech":["python","pandas","viz","scipy","stats","clean"],"images":[{"f":"kpi.webp"},{"f":"ca-mensuel.webp"},{"f":"clients-lorenz.webp"},{"f":"btob-btoc.webp"},{"f":"tests.webp"}],"deliverables":[{"f":"SILIC_Muhamed_1_notebook_042206_Analyse_Ventes.ipynb"},{"f":"SILIC_Muhamed_2_notebook_042026_TestsStatistiques.ipynb"},{"f":"SILIC_Muhamed_Support_042026.pdf"},{"f":"SILIC_Muhamed_Support_042026.pptx"}],"fr":{"title":"Analyse des ventes d'une librairie en ligne","date":"Avril 2026","ctx":"Librairie en ligne, bilan pour le comité de direction","question":"Où se crée la valeur sur deux ans d'activité, et quels clients faut-il cibler ?","bref":"J'ai fait le bilan de deux ans de ventes d'une librairie en ligne pour son comité de direction.","card":{"v":"11,9 M€","t":"de chiffre d'affaires analysés sur 24 mois pour le comité de direction"},"reco":null,"kpis":[["11,9 M€","de CA sur 24 mois"],["0,446","indice de Gini du CA client"],["52 %","du CA réalisé par 42 % de clients BtoB"]],"steps":["Nettoyage et jointure des trois bases","Indicateurs clés et évolution mensuelle du CA","Analyse des catégories et des références","Concentration du CA (courbe de Lorenz, Gini) et segmentation BtoB / BtoC","Tests statistiques : Mann-Whitney, Kruskal-Wallis, Khi², ANOVA, Spearman"],"caps":["Chiffres clés de l'activité.","CA mensuel : stable, sans saisonnalité marquée.","Profil des clients et concentration du CA.","Segmentation BtoB / BtoC.","Synthèse des cinq tests statistiques."],"dl":["Notebook d'analyse des ventes","Notebook des tests statistiques","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Chiffre d'affaires et panier moyen par catégorie","rows":["Catégorie 0","Catégorie 1","Catégorie 2"],"series":["CA (k€)","Panier moyen (€)"],"modes":null,"unit":null}}},{"id":"p10","num":10,"folder":"P10-diagnostic-eau-potable","tech":["powerbi","dax","python","sklearn","model","ml","clean"],"images":[{"f":"vue-mondiale.webp"},{"f":"vue-regionale.webp"},{"f":"kmeans-domaines.webp"},{"f":"python-isolation-forest.webp"},{"f":"fiche-pays.webp"}],"deliverables":[{"f":"Silic_Muhamed_2_dashboard_062026.pbix"},{"f":"Silic_Muhamed_1_presentation_062026.pdf"},{"f":"Silic_Muhamed_1_presentation_062026.pptx"}],"fr":{"title":"Diagnostic mondial de l'accès à l'eau potable","date":"Juin 2026","ctx":"DWFA, ONG spécialisée dans l'accès à l'eau","question":"Quels pays cibler en priorité, et avec quel type d'intervention ?","bref":"J'ai créé un tableau de bord qui aide une ONG à choisir les pays où intervenir en priorité pour l'accès à l'eau potable.","card":{"v":"181","t":"pays répartis entre les trois types d'intervention de l'ONG"},"reco":"Concentrer l'action sur cinq pays prioritaires, recoupés par la détection d'anomalies, et adapter le type d'intervention au profil de chaque pays.","kpis":[["181","pays analysés"],["41 / 63 / 77","pays à équiper, moderniser, accompagner"],["5","pays prioritaires, recoupés par une détection d'anomalies (Isolation Forest)"]],"steps":["Document de cadrage validé par le commanditaire","Modèle en étoile à cinq tables et table de dates DAX","Mesures DAX (TREATAS, REMOVEFILTERS, SWITCH)","Vues mondiale, régionale et fiche pays","Visuels Python : KMeans, Isolation Forest, projection 2030"],"caps":["Vue mondiale : mortalité, évolution et stabilité politique par région.","Classements régionaux : cinq pays cumulent accès le plus faible et mortalité la plus forte.","Répartition des 181 pays entre les trois domaines d'intervention (KMeans).","Pays prioritaires (Isolation Forest) et projection 2030.","Fiche pays : l'exemple de l'Éthiopie."],"dl":["Rapport Power BI (.pbix)","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Synthèse par région OMS","rows":["Afrique","Médit. orientale","Asie du Sud-Est","Pacifique occ.","Amériques","Europe"],"series":["Accès basique (%)","Mortalité WASH (/100 000)"],"modes":null,"unit":null}}},{"id":"p11","num":11,"folder":"P11-etude-de-marche-export","tech":["python","pandas","viz","sklearn","scipy","clean","ml"],"images":[{"f":"projection-acp.webp"},{"f":"cercle-correlations.webp"},{"f":"dendrogramme.webp"},{"f":"dependance-import.webp"},{"f":"quatre-marches.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_preparation_nettoyage_analyse_exploratoire_082026.ipynb"},{"f":"Silic_Muhamed_2_clustering_visualisations_082026.ipynb"},{"f":"Silic_Muhamed_3_presentation_092026.pdf"},{"f":"Silic_Muhamed_3_presentation_092026.pptx"}],"fr":{"title":"Étude de marché pour l'export de volaille","date":"Septembre 2026","ctx":"La Poule qui Chante, producteur français de poulet bio","question":"Parmi près de 200 pays, lesquels prospecter en premier pour exporter un poulet bio français ?","bref":"J'ai identifié les pays où un producteur français de poulet bio a le plus intérêt à exporter.","card":{"v":"4","t":"marchés prioritaires recommandés pour l'export, parmi 160 pays étudiés"},"reco":"Prospecter en priorité les Émirats arabes unis, le Koweït, Oman et Hong-Kong.","kpis":[["160","pays retenus, 98 % de la population mondiale"],["92 %","de concordance entre CAH et K-means"],["4","marchés prioritaires : Émirats, Koweït, Oman, Hong-Kong"]],"steps":["Collecte FAO et indicateurs PESTEL Banque mondiale","Traitement documenté des valeurs manquantes et des doublons","ACP : 4 axes conservent 70 % de l'information","CAH (Ward) et K-means, choix de k par le coude","Contrôle de concordance et liste courte de pays"],"caps":["Les pays projetés sur le premier plan factoriel.","Cercle des corrélations : développement du marché et dépendance aux importations.","Dendrogramme de la classification hiérarchique (Ward).","Consommation, dépendance aux importations et PIB par habitant.","Les quatre marchés recommandés."],"dl":["Notebook 1 : préparation et exploration","Notebook 2 : ACP et clustering","Présentation au COMEX (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Les quatre familles de marchés (nombre de pays)","rows":["Marchés émergents","Développés autosuffisants","Dépendants des importations","Géants autosuffisants"],"series":["Pays"],"modes":null,"unit":"pays"}}},{"id":"p12","num":12,"folder":"P12-detection-faux-billets","tech":["python","pandas","viz","sklearn","scipy","stats","ml","clean"],"images":[{"f":"matrices-confusion.webp"},{"f":"coefficients.webp"},{"f":"kmeans.webp"},{"f":"boxplots.webp"},{"f":"application.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_Notebook_analyse_112026.ipynb"},{"f":"Silic_Muhamed_2_script_112026.py"},{"f":"Silic_Muhamed_3_Presentation_112026.pdf"},{"f":"Silic_Muhamed_3_Presentation_112026.pptx"}],"fr":{"title":"Détection automatique de faux billets","date":"Novembre 2026","ctx":"ONCFM, lutte contre la contrefaçon monétaire","question":"Peut-on dire si un billet est faux à partir de six mesures géométriques, en bloquant le moins possible de vrais billets ?","bref":"J'ai mis au point un outil qui repère automatiquement les faux billets à partir de leurs mesures.","card":{"v":"97 / 100","t":"faux billets détectés sur le jeu de test, aucun vrai billet bloqué"},"reco":"Retenir la régression logistique : meilleur rappel moyen et plus faible variabilité en validation croisée, modèle le plus simple à expliquer. Livrée sous forme de script prêt à l'emploi.","kpis":[["97 / 100","faux billets détectés sur le jeu de test (300 billets)"],["0","vrai billet bloqué sur le jeu de test"],["98,4 %","rappel moyen en validation croisée à 5 plis"]],"steps":["Exploration : ce qui distingue un faux billet","Imputation de margin_low par régression linéaire","Pipeline commun, découpage stratifié, validation croisée à 5 plis","Comparaison des quatre modèles (rappel, précision, F1)","Choix du modèle et réglage du seuil","Script de production detection_billet.py"],"caps":["Matrices de confusion des quatre modèles sur 300 billets de test.","Coefficients de la régression logistique : la longueur signale un vrai billet, les marges un faux.","Clusters K-means face à la vraie nature des billets.","Les six dimensions selon la nature du billet.","L'application en ligne de commande."],"dl":["Notebook d'analyse et de modélisation","Script de prédiction","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Comparaison des modèles en validation croisée","rows":["Régression logistique","Random forest","KNN","K-means"],"series":["Rappel","Précision","F1","Accuracy"],"modes":null,"unit":null},"qual":"Résultats obtenus sur les données fournies par la formation ; un déploiement réel demanderait de les confirmer sur de nouveaux billets."}}],"tech":[{"id":"python","fr":"Python"},{"id":"pandas","fr":"pandas"},{"id":"viz","fr":"Matplotlib, Seaborn, Plotly"},{"id":"sklearn","fr":"scikit-learn"},{"id":"scipy","fr":"SciPy, statsmodels"},{"id":"sql","fr":"SQL (PostgreSQL)"},{"id":"powerbi","fr":"Power BI"},{"id":"dax","fr":"DAX, Power Query"},{"id":"knime","fr":"KNIME"},{"id":"tableur","fr":"Tableur"},{"id":"model","fr":"Modélisation de données"},{"id":"clean","fr":"Préparation des données"},{"id":"stats","fr":"Statistiques et tests"},{"id":"ml","fr":"Machine learning"},{"id":"rgpd","fr":"RGPD"}]}</script>
+<script id="data" type="application/json">{"featured":[{"id":"p10","img":0,"skill":"Power BI et aide à la décision","line":"Quels pays une ONG doit-elle aider en priorité, et avec quel type d'intervention ?","res":"<b>181 pays<\/b> répartis en trois types d'intervention, <b>5 pays prioritaires<\/b> recommandés."},{"id":"p9","img":0,"skill":"Analyse de données","line":"Deux ans de ventes d'une librairie en ligne analysés pour son comité de direction.","res":"<b>11,9 M€<\/b> de chiffre d'affaires analysés et cinq tests statistiques sur les comportements d'achat."},{"id":"p12","img":0,"skill":"Statistiques et Machine Learning","line":"Reconnaître un faux billet à partir de six mesures, sans bloquer de vrais billets.","res":"<b>97 faux sur 100<\/b> détectés sur le jeu de test, aucun vrai billet bloqué."}],"projects":[{"id":"p2","num":2,"folder":"P02-analyse-ventes-ecommerce","tech":["tableur","clean"],"images":[{"f":"ca-categories.webp"},{"f":"ventes-visites.webp"},{"f":"temps-panier.webp"}],"deliverables":[{"f":"SILIC_Muhamed_1_Rapport_Mensuel.pdf"},{"f":"SILIC_Muhamed_2_clients_affilies_032025.xlsx"}],"fr":{"title":"Analyse des ventes d'un e-commerce","date":"Mars 2025","ctx":"LGM, site marchand en pleine transition d'offre","question":"Le chiffre d'affaires recule depuis l'arrêt du high-tech : est-ce un problème de trafic, de conversion ou d'offre ?","bref":"J'ai cherché pourquoi les ventes d'un site marchand reculaient : les visites augmentent, mais le parcours d'achat freine les commandes.","card":{"v":"83 € / 33 €","t":"panier moyen selon que la visite est longue ou courte"},"reco":"Agir sur le parcours d'achat et l'expérience utilisateur plutôt que sur l'acquisition de trafic.","kpis":[["204,7 k€","de CA affilié analysé sur 6 mois"],["×1,8","croissance mensuelle du CA alimentaire"],["83 € / 33 €","panier moyen, sessions longues contre courtes"]],"steps":["Consolidation des ventes par catégorie et par mois","Tableaux croisés dynamiques par client et par catégorie","Analyse du taux de conversion et du lien visites / ventes","Lecture du temps passé sur le site face au montant du panier","Recommandations orientées expérience utilisateur"],"caps":["Répartition du chiffre d'affaires par catégorie : le high-tech disparaît au profit de l'alimentaire.","Les visites décollent, les ventes suivent à peine.","Plus la session est longue, plus le panier est élevé."],"dl":["Rapport mensuel de performance","Classeur d'analyse (TCD et graphiques)"],"chart":{"title":"CA mensuel des clients affiliés par catégorie (€)","rows":["Sept.","Oct.","Nov.","Déc.","Janv.","Févr."],"series":["Nourriture","Biens de conso.","High-tech"],"modes":["Montants","Parts"],"unit":"€"}}},{"id":"p3","num":3,"folder":"P03-base-de-donnees-sql-assurance","tech":["sql","model","clean"],"images":[{"f":"schema.webp"},{"f":"requetes.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_Document_Technique_042025.pdf"},{"f":"Silic_Muhamed_2_Liste_Analyses_042025.pdf"},{"f":"Silic_Muhamed_3_Methodologie_042025.pdf"}],"fr":{"title":"Base de données et requêtes SQL pour un assureur","date":"Avril 2025","ctx":"Assureur habitation souhaitant mieux connaître son marché","question":"Comment structurer les contrats et le référentiel géographique pour répondre rapidement aux questions du métier ?","bref":"J'ai créé la base de données d'un assureur et les requêtes SQL qui répondent aux questions du métier.","card":{"v":"30 335","t":"contrats intégrés et vérifiés dans la nouvelle base de données"},"reco":null,"kpis":[["30 335","contrats chargés"],["38 916","communes après nettoyage"],["12","requêtes d'analyse"]],"steps":["Exploration des deux jeux de données et dictionnaire des données","Schéma relationnel corrigé sous dbdiagram.io","Script SQL de création (clés primaires, clé étrangère, ON DELETE CASCADE)","Nettoyage et import, contrôle du nombre de lignes","Douze requêtes d'analyse documentées avec leurs résultats"],"caps":["Schéma relationnel : communes et contrats reliés par une clé étrangère.","Requêtes et résultats dans pgAdmin 4."],"dl":["Document technique (dictionnaire, schéma, script SQL)","Liste des requêtes et résultats","Présentation méthodologique"]}},{"id":"p4","num":4,"folder":"P04-etude-sante-publique-fao","tech":["python","pandas","viz","clean","rgpd"],"images":[{"f":"aide-alimentaire.webp"},{"f":"top10-sous-nutrition.webp"},{"f":"dispo-interieure.webp"},{"f":"cereales.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_notebook_052025.ipynb"},{"f":"Silic_Muhamed_2_notebook-pdf_052025.pdf"},{"f":"Silic_Muhamed_3_presentation_052025.pdf"},{"f":"Silic_Muhamed_3_presentation_052025.pptx"}],"fr":{"title":"Étude de santé publique sur la sous-nutrition","date":"Mai 2025","ctx":"Étude pour la FAO, à partir de ses données publiques de 2013 à 2017.","question":"La faim dans le monde est-elle un problème de quantité de nourriture ou de répartition ?","bref":"Avec les données de la FAO, j'ai montré que la faim dans le monde est un problème de répartition, pas de quantité de nourriture.","card":{"v":"9,3 Md","t":"de personnes auraient pu être nourries avec la disponibilité alimentaire de 2017"},"reco":null,"kpis":[["536,7 M","personnes sous-alimentées en 2017 (7,1 %)"],["9,3 Md","personnes nourrissables en théorie"],["83 %","du manioc thaïlandais exporté"]],"steps":["Fusion des fichiers par pays et par année, harmonisation des unités","Proportion de personnes sous-alimentées en 2017","Nombre théorique de personnes nourrissables (toutes denrées, puis végétaux seuls)","Répartition des usages de la disponibilité intérieure","Classements par pays et focus sur la Thaïlande"],"caps":["Évolution de l'aide alimentaire pour les cinq premiers bénéficiaires.","Les dix pays les plus touchés par la sous-nutrition en 2017.","Moins de la moitié de la disponibilité intérieure va à l'alimentation humaine.","Usage des principales céréales entre alimentation humaine et animale."],"dl":["Notebook d'analyse","Notebook au format PDF","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Usage de la disponibilité intérieure mondiale en 2017 (%)","rows":["Alimentation humaine","Traitement industriel","Alimentation animale","Autres usages","Pertes","Semences"],"series":["Part"],"modes":null,"unit":"%"}}},{"id":"p5","num":5,"folder":"P05-base-de-donnees-immobiliere","tech":["sql","model","rgpd","clean"],"images":[{"f":"requete-prix-m2.webp"},{"f":"requete-transactions.webp"},{"f":"dictionnaire.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_dictionnaire_de_donnees_072025.xlsx"},{"f":"Silic_Muhamed_2_support_presentation_072025.pdf"},{"f":"Silic_Muhamed_2_support_presentation_072025.pptx"}],"fr":{"title":"Base de données immobilière","date":"Juillet 2025","ctx":"Laplace Immo, projet DATA Immo","question":"Comment exploiter les ventes immobilières de 2020 pour aider les agences régionales à conseiller leurs clients ?","bref":"J'ai créé une base de données des ventes immobilières de 2020 pour aider des agences à conseiller leurs clients.","card":{"v":"31 378","t":"appartements vendus au 1er semestre 2020, analysés par territoire et par taille de bien"},"reco":null,"kpis":[["31 378","appartements vendus au 1er semestre 2020"],["3 745 €","prix moyen du m² d'une maison en Île-de-France"],["−12,4 %","prix au m² d'un 3 pièces par rapport à un 2 pièces"]],"steps":["Dictionnaire de données avec règles de gestion","Schéma relationnel normalisé à cinq tables","Création de la base et chargement des données","Point de conformité RGPD","Douze requêtes métier (agrégats, FILTER, fenêtres, classements)"],"caps":["Les dix départements où le mètre carré est le plus cher.","Communes de plus de 10 000 habitants avec le plus de transactions pour 1 000 habitants.","Extrait du dictionnaire de données."],"dl":["Dictionnaire de données","Présentation et requêtes (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Prix moyen au m² des appartements selon la taille (€)","rows":["2 pièces","3 pièces"],"series":["Prix au m²"],"modes":null,"unit":"€"}}},{"id":"p6","num":6,"folder":"P06-gestion-donnees-boutique","tech":["python","pandas","viz","clean","stats"],"images":[{"f":"correlations.webp"},{"f":"marge-type.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_notebook_092025.ipynb"},{"f":"Silic_Muhamed_2_presentation_092025.pdf"},{"f":"Silic_Muhamed_2_presentation_092025.pptx"}],"fr":{"title":"Gestion des données d'une boutique en ligne","date":"Septembre 2025","ctx":"BottleNeck, caviste en ligne","question":"Comment réconcilier l'ERP et le site web pour fiabiliser le suivi des ventes, des stocks et des marges ?","bref":"J'ai fiabilisé les données d'un caviste en ligne pour suivre correctement ses ventes, ses stocks et ses marges.","card":{"v":"61 %","t":"du catalogue réalise 80 % du chiffre d'affaires du caviste"},"reco":null,"kpis":[["61 %","du catalogue fait 80 % du CA"],["298,6 k€","de stock valorisé"],["35","prix d'achat atypiques identifiés"]],"steps":["Diagnostic de qualité des trois fichiers","Nettoyage (prix négatifs, doublons de SKU, statuts de stock)","Jointure ERP / site web via la table de liaison","Détection des prix atypiques (z-score, IQR)","Analyse du CA (Pareto), des stocks, des marges et des corrélations"],"caps":["Matrice de corrélation entre prix, stock, ventes et marge.","Taux de marge moyen par type de produit : cognac et whisky en tête, champagne en bas."],"dl":["Notebook d'analyse","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Corrélation avec le nombre de ventes","rows":["Prix de vente","Prix d'achat","Stock","Taux de marge"],"series":["Coefficient"],"modes":null,"unit":""}}},{"id":"p7","num":7,"folder":"P07-dashboard-pilotage-projets","tech":["powerbi","dax","model","clean"],"images":[{"f":"power-query.webp"},{"f":"modele-etoile.webp"},{"f":"user-stories.webp"}],"deliverables":[{"f":"Silic_Muhamed_tableau_de_bord_112025.pbix"}],"fr":{"title":"Tableau de bord de pilotage de projets","date":"Novembre 2025","ctx":"SANITORAL, projets IT et marketing à l'international","question":"Comment permettre à trois niveaux de direction de repérer d'un coup d'œil les projets qui dérapent en coût, en durée ou en livrables ?","bref":"J'ai créé un tableau de bord qui signale à la direction les projets qui dépassent leur budget, leurs délais ou leurs livrables.","card":{"v":"15 %","t":"d'écart entre prévu et réel déclenche une alerte sur le coût, la durée ou les livrables"},"reco":null,"kpis":[["15 %","seuil d'alerte sur coût, durée et livrables"],["3","rôles de sécurité (DG, DR, DP)"],["2","types de données comparées : réel et prévisionnel"]],"steps":["User stories par profil utilisateur","Préparation des sept tables sous Power Query","Modèle en étoile : faits réels et prévisionnels, dimensions projet, pays, phase","Mesures DAX d'écart et indicateurs d'alerte","Pages : carte des alertes, KPI, Gantt, infobulles, Q&A","Sécurité au niveau des lignes et guide de mise à jour"],"caps":["Préparation des données sous Power Query.","Modèle de données en étoile.","User stories rédigées pour les trois profils de direction."],"dl":["Rapport Power BI (.pbix)"]}},{"id":"p8","num":8,"folder":"P08-index-egalite-femmes-hommes","tech":["knime","clean","rgpd"],"images":[{"f":"promotions.webp"},{"f":"remuneration.webp"},{"f":"score.webp"}],"deliverables":[{"f":"SILIC_Muhamed_1_workflow_knime.knwf"},{"f":"SILIC_Muhamed_2_fichiercsv.csv"},{"f":"Silic_Muhamed_3_Fichier_Presentation.pdf"},{"f":"Silic_Muhamed_3_Fichier_Presentation.pptx"}],"fr":{"title":"Index de l'égalité femmes-hommes","date":"Janvier 2026","ctx":"Entreprise de 256 salariés soumise à l'Index égalité","question":"Quel est le score de l'entreprise sur les cinq indicateurs réglementaires de l'Index égalité professionnelle ?","bref":"J'ai calculé l'Index égalité femmes-hommes d'une entreprise de 256 salariés, en anonymisant les données dès le départ.","card":{"v":"93 / 100","t":"score de l'entreprise à l'Index égalité"},"reco":"Le seul point faible de l'entreprise est la parité parmi les vingt plus hautes rémunérations : c'est le levier prioritaire.","kpis":[["93 / 100","score à l'Index égalité"],["2,15 %","écart de rémunération moyen"],["22 / 22","promotions femmes / hommes"]],"steps":["Jointure des trois fichiers RH","Minimisation des données personnelles (RGPD)","Calcul des promotions, rémunérations et augmentations par genre et tranche d'âge","Augmentations au retour de congé maternité","Barème officiel et score global"],"caps":["Promotions par genre et tranche d'âge.","Salaire moyen par genre et tranche d'âge.","Score par indicateur."],"dl":["Workflow KNIME (.knwf)","Fichier anonymisé (CSV)","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Points obtenus par indicateur","rows":["Écart de rémunération","Écart d'augmentations","Écart de promotions","Retour de congé maternité","Parité des 20 plus hauts salaires"],"series":["Obtenu","Maximum"],"modes":null,"unit":"pts"}}},{"id":"p9","num":9,"folder":"P09-analyse-ventes-librairie","tech":["python","pandas","viz","scipy","stats","clean"],"images":[{"f":"kpi.webp"},{"f":"ca-mensuel.webp"},{"f":"clients-lorenz.webp"},{"f":"btob-btoc.webp"},{"f":"tests.webp"}],"deliverables":[{"f":"SILIC_Muhamed_1_notebook_042206_Analyse_Ventes.ipynb"},{"f":"SILIC_Muhamed_2_notebook_042026_TestsStatistiques.ipynb"},{"f":"SILIC_Muhamed_Support_042026.pdf"},{"f":"SILIC_Muhamed_Support_042026.pptx"}],"fr":{"title":"Analyse des ventes d'une librairie en ligne","date":"Avril 2026","ctx":"Librairie en ligne, bilan pour le comité de direction","question":"Où se crée la valeur sur deux ans d'activité, et quels clients faut-il cibler ?","bref":"J'ai fait le bilan de deux ans de ventes d'une librairie en ligne pour son comité de direction.","card":{"v":"11,9 M€","t":"de chiffre d'affaires analysés sur 24 mois pour le comité de direction"},"reco":null,"kpis":[["11,9 M€","de CA sur 24 mois"],["0,446","indice de Gini du CA client"],["52 %","du CA réalisé par 42 % de clients BtoB"]],"steps":["Nettoyage et jointure des trois bases","Indicateurs clés et évolution mensuelle du CA","Analyse des catégories et des références","Concentration du CA (courbe de Lorenz, Gini) et segmentation BtoB / BtoC","Tests statistiques : Mann-Whitney, Kruskal-Wallis, Khi², ANOVA, Spearman"],"caps":["Chiffres clés de l'activité.","CA mensuel : stable, sans saisonnalité marquée.","Profil des clients et concentration du CA.","Segmentation BtoB / BtoC.","Synthèse des cinq tests statistiques."],"dl":["Notebook d'analyse des ventes","Notebook des tests statistiques","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Chiffre d'affaires et panier moyen par catégorie","rows":["Catégorie 0","Catégorie 1","Catégorie 2"],"series":["CA (k€)","Panier moyen (€)"],"modes":null,"unit":null}}},{"id":"p10","num":10,"folder":"P10-diagnostic-eau-potable","tech":["powerbi","dax","python","sklearn","model","ml","clean"],"images":[{"f":"vue-mondiale.webp"},{"f":"vue-regionale.webp"},{"f":"fiche-pays.webp"},{"f":"python-isolation-forest.webp"},{"f":"kmeans-domaines.webp"}],"deliverables":[{"f":"Silic_Muhamed_2_dashboard_062026.pbix"},{"f":"Silic_Muhamed_1_presentation_062026.pdf"},{"f":"Silic_Muhamed_1_presentation_062026.pptx"}],"fr":{"title":"Diagnostic mondial de l'accès à l'eau potable","date":"Juin 2026","ctx":"DWFA, ONG spécialisée dans l'accès à l'eau","question":"Quels pays cibler en priorité, et avec quel type d'intervention ?","bref":"J'ai créé un tableau de bord qui aide une ONG à choisir les pays où intervenir en priorité pour l'accès à l'eau potable.","card":{"v":"181","t":"pays répartis entre les trois types d'intervention de l'ONG"},"reco":"Concentrer l'action sur cinq pays prioritaires, recoupés par la détection d'anomalies, et adapter le type d'intervention au profil de chaque pays.","kpis":[["181","pays analysés"],["41 / 63 / 77","pays à équiper, moderniser, accompagner"],["5","pays prioritaires, recoupés par une détection d'anomalies (Isolation Forest)"]],"steps":["Document de cadrage validé par le commanditaire","Modèle en étoile à cinq tables et table de dates DAX","Mesures DAX (TREATAS, REMOVEFILTERS, SWITCH)","Vues mondiale, régionale et fiche pays","Visuels Python : KMeans, Isolation Forest, projection 2030"],"caps":["Vue mondiale : mortalité, évolution et stabilité politique par région.","Classements régionaux : cinq pays cumulent accès le plus faible et mortalité la plus forte.","Fiche pays : l'exemple de l'Éthiopie.","Pays prioritaires (Isolation Forest) et projection 2030.","Répartition des 181 pays entre les trois domaines d'intervention (KMeans)."],"dl":["Rapport Power BI (.pbix)","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Synthèse par région OMS","rows":["Afrique","Médit. orientale","Asie du Sud-Est","Pacifique occ.","Amériques","Europe"],"series":["Accès basique (%)","Mortalité WASH (/100 000)"],"modes":null,"unit":null}}},{"id":"p11","num":11,"folder":"P11-etude-de-marche-export","tech":["python","pandas","viz","sklearn","scipy","clean","ml"],"images":[{"f":"quatre-marches.webp"},{"f":"dependance-import.webp"},{"f":"projection-acp.webp"},{"f":"dendrogramme.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_preparation_nettoyage_analyse_exploratoire_082026.ipynb"},{"f":"Silic_Muhamed_2_clustering_visualisations_082026.ipynb"},{"f":"Silic_Muhamed_3_presentation_092026.pdf"},{"f":"Silic_Muhamed_3_presentation_092026.pptx"}],"fr":{"title":"Étude de marché pour l'export de volaille","date":"Septembre 2026","ctx":"La Poule qui Chante, producteur français de poulet bio","question":"Parmi près de 200 pays, lesquels prospecter en premier pour exporter un poulet bio français ?","bref":"J'ai identifié les pays où un producteur français de poulet bio a le plus intérêt à exporter.","card":{"v":"4","t":"marchés prioritaires recommandés pour l'export, parmi 160 pays étudiés"},"reco":"Prospecter en priorité les Émirats arabes unis, le Koweït, Oman et Hong-Kong.","kpis":[["160","pays retenus, 98 % de la population mondiale"],["92 %","de concordance entre CAH et K-means"],["4","marchés prioritaires : Émirats, Koweït, Oman, Hong-Kong"]],"steps":["Collecte FAO et indicateurs PESTEL Banque mondiale","Traitement documenté des valeurs manquantes et des doublons","ACP : 4 axes conservent 70 % de l'information","CAH (Ward) et K-means, choix de k par le coude","Contrôle de concordance et liste courte de pays"],"caps":["Les quatre marchés recommandés.","Consommation, dépendance aux importations et PIB par habitant.","Les pays projetés sur le premier plan factoriel.","Dendrogramme de la classification hiérarchique (Ward)."],"dl":["Notebook 1 : préparation et exploration","Notebook 2 : ACP et clustering","Présentation au COMEX (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Les quatre familles de marchés (nombre de pays)","rows":["Marchés émergents","Développés autosuffisants","Dépendants des importations","Géants autosuffisants"],"series":["Pays"],"modes":null,"unit":"pays"}}},{"id":"p12","num":12,"folder":"P12-detection-faux-billets","tech":["python","pandas","viz","sklearn","scipy","stats","ml","clean"],"images":[{"f":"application.webp"},{"f":"matrices-confusion.webp"},{"f":"kmeans.webp"},{"f":"boxplots.webp"}],"deliverables":[{"f":"Silic_Muhamed_1_Notebook_analyse_112026.ipynb"},{"f":"Silic_Muhamed_2_script_112026.py"},{"f":"Silic_Muhamed_3_Presentation_112026.pdf"},{"f":"Silic_Muhamed_3_Presentation_112026.pptx"}],"fr":{"title":"Détection automatique de faux billets","date":"Novembre 2026","ctx":"ONCFM, lutte contre la contrefaçon monétaire","question":"Peut-on dire si un billet est faux à partir de six mesures géométriques, en bloquant le moins possible de vrais billets ?","bref":"J'ai mis au point un outil qui repère automatiquement les faux billets à partir de leurs mesures.","card":{"v":"97 / 100","t":"faux billets détectés sur le jeu de test, aucun vrai billet bloqué"},"reco":"Retenir la régression logistique : meilleur rappel moyen et plus faible variabilité en validation croisée, modèle le plus simple à expliquer. Livrée sous forme de script prêt à l'emploi.","kpis":[["97 / 100","faux billets détectés sur le jeu de test (300 billets)"],["0","vrai billet bloqué sur le jeu de test"],["98,4 %","rappel moyen en validation croisée à 5 plis"]],"steps":["Exploration : ce qui distingue un faux billet","Imputation de margin_low par régression linéaire","Pipeline commun, découpage stratifié, validation croisée à 5 plis","Comparaison des quatre modèles (rappel, précision, F1)","Choix du modèle et réglage du seuil","Script de production detection_billet.py"],"caps":["L'application en ligne de commande.","Matrices de confusion des quatre modèles sur 300 billets de test.","Clusters K-means face à la vraie nature des billets.","Les six dimensions selon la nature du billet."],"dl":["Notebook d'analyse et de modélisation","Script de prédiction","Présentation (PDF)","Présentation (PowerPoint)"],"chart":{"title":"Comparaison des modèles en validation croisée","rows":["Régression logistique","Random forest","KNN","K-means"],"series":["Rappel","Précision","F1","Accuracy"],"modes":null,"unit":null},"qual":"Résultats obtenus sur les données fournies par la formation ; un déploiement réel demanderait de les confirmer sur de nouveaux billets."}}],"tech":[{"id":"python","fr":"Python"},{"id":"pandas","fr":"pandas"},{"id":"viz","fr":"Matplotlib, Seaborn, Plotly"},{"id":"sklearn","fr":"scikit-learn"},{"id":"scipy","fr":"SciPy, statsmodels"},{"id":"sql","fr":"SQL (PostgreSQL)"},{"id":"powerbi","fr":"Power BI"},{"id":"dax","fr":"DAX, Power Query"},{"id":"knime","fr":"KNIME"},{"id":"tableur","fr":"Tableur"},{"id":"model","fr":"Modélisation de données"},{"id":"clean","fr":"Préparation des données"},{"id":"stats","fr":"Statistiques et tests"},{"id":"ml","fr":"Machine learning"},{"id":"rgpd","fr":"RGPD"}]}</script>
 <script>
 {
 const PREVIEW = false;
@@ -586,7 +657,7 @@ lb.addEventListener('close', () => { if (lbOpener && document.body.contains(lbOp
 /* regards sur la collaboration */
 const RG = JSON.parse(document.getElementById('regards').textContent), rgd = $('#rg'); let rgOpener = null;
 const isTodo = s => /^\[.*\]$/.test(String(s).trim());
-$('#rg-list').innerHTML = RG.map((r, i) => `<article class="rg"><p class="who-n">${esc(r.nom)}</p><p class="who-f">${esc(r.fonction)}</p><blockquote class="${isTodo(r.extrait) ? 'todo' : ''}">${esc(r.extrait)}</blockquote><button type="button" class="link" data-rg="${i}">Lire la suite</button></article>`).join('');
+$('#rg-list').innerHTML = RG.map((r, i) => `<article class="rg"><p class="who-n">${esc(r.nom)}</p><p class="who-f">${esc(r.fonction)}</p><blockquote class="${isTodo(r.extrait) ? 'todo' : ''}">${esc(r.extrait)}</blockquote>${r.texte ? `<button type="button" class="link" data-rg="${i}">Lire la suite</button>` : ''}</article>`).join('');
 document.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { const r = RG[+b.dataset.rg]; rgOpener = b; $('#rg-title').textContent = r.nom; $('#rg-k').textContent = r.fonction; const q = $('#rg-t'); q.innerHTML = String(r.texte).split(/\n+/).map(s => `<p>${esc(s)}</p>`).join(''); q.className = isTodo(r.texte) ? 'todo' : ''; rgd.showModal(); });
 $('#rg-x').onclick = () => rgd.close();
 rgd.addEventListener('click', e => { if (e.target === rgd) rgd.close(); });
@@ -600,22 +671,32 @@ function openProject(id, push=true){
   if (push) history.replaceState(null, '', '#' + id);
   $('#pj-k').textContent = `Projet de formation ${p.num}, ${t.date.toLowerCase()}`;
   $('#pj-title').textContent = t.title;
-  $('#pj-b').innerHTML = `<div class="d-grid"><div>
-      <h3>La question posée</h3><p class="big">${esc(t.question)}</p><p style="margin-top:8px"><span class="tag">Cas d'étude</span>${esc(t.ctx)}</p>
-      <h3>Résultats</h3><div class="kp">${t.kpis.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
-      ${t.qual ? `<p class="qual">${esc(t.qual)}</p>` : ''}
-      ${t.reco ? `<h3>Recommandation</h3><p class="reco">${esc(t.reco)}</p>` : ''}
-    </div><div>
-      <h3>Démarche</h3><ol class="stp">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-      <h3>Outils</h3><p>${p.tech.map(x => esc(TECH[x])).join(', ')}.</p>
-      <h3>Livrables</h3><table class="files"><caption class="sr">Livrables</caption><tbody>${p.deliverables.map((d,k) => { const e = d.f.split('.').pop().toLowerCase();
-        return `<tr><td style="width:56px"><span class="ext">${e.toUpperCase()}</span></td><td>${PREVIEW ? esc(t.dl[k]) : `<a href="${fileHref(p, d.f)}" target="_blank" rel="noopener"${DL.includes(e) ? ' download' : ''}>${esc(t.dl[k])}</a>`}</td></tr>`; }).join('')}</tbody></table>
-      ${PREVIEW ? '<p style="margin-top:10px;font-size:14px;color:var(--muted)">Aperçu : les liens deviennent actifs une fois le site en ligne.</p>' : `<p style="margin-top:12px"><a class="btn" href="${folderHref(p)}" target="_blank" rel="noopener">Voir le dossier complet</a></p>`}
-    </div></div>
-    <h3>Visuels</h3><div class="gal">${p.images.map((im,k) => `<button type="button" data-plb="${k}" aria-label="Agrandir : ${esc(t.caps[k])}"><img loading="lazy" src="${imgP(p, k)}" alt="${esc(t.caps[k])}"></button>`).join('')}</div>`;
+  const files = p.deliverables.map((d,k) => { const e = d.f.split('.').pop().toLowerCase();
+    return `<li><span class="ext">${e.toUpperCase()}</span>${PREVIEW ? esc(t.dl[k]) : `<a href="${fileHref(p, d.f)}" target="_blank" rel="noopener"${DL.includes(e) ? ' download' : ''}>${esc(t.dl[k])}</a>`}</li>`; }).join('');
+  $('#pj-b').innerHTML = `<div class="m-top">
+      <figure class="m-vis">
+        <button type="button" class="m-main" id="m-main" aria-label="Agrandir le visuel"><img id="m-img" src="${imgP(p, 0)}" alt="${esc(t.caps[0])}"></button>
+        <figcaption id="m-cap">${esc(t.caps[0])}</figcaption>
+        ${p.images.length > 1 ? `<div class="m-thumbs" role="group" aria-label="Autres visuels">${p.images.map((im,k) => `<button type="button" data-mt="${k}" aria-label="Voir : ${esc(t.caps[k])}"${k===0 ? ' aria-current="true"' : ''}><img loading="lazy" src="${imgP(p, k)}" alt=""></button>`).join('')}</div>` : ''}
+      </figure>
+      <div class="m-side">
+        <h3>La question</h3><p class="big">${esc(t.question)}</p><p class="ctx-s">${esc(t.ctx)}</p>
+        <h3>Résultats</h3><div class="kp">${t.kpis.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
+        ${t.qual ? `<p class="qual">${esc(t.qual)}</p>` : ''}
+        ${t.reco ? `<p class="reco"><b>Recommandation :</b> ${esc(t.reco)}</p>` : ''}
+      </div>
+    </div>
+    <div class="m-bottom">
+      <div><h3>Démarche</h3><ol class="stp">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+      <div><h3>Outils</h3><p>${p.tech.map(x => esc(TECH[x])).join(', ')}.</p>
+        <h3>Livrables</h3><ul class="files">${files}</ul>
+        ${PREVIEW ? '<p class="qual">Aperçu : les liens deviennent actifs une fois le site en ligne.</p>' : `<p style="margin-top:10px"><a class="link" href="${folderHref(p)}" target="_blank" rel="noopener">Voir le dossier complet</a></p>`}
+      </div>
+    </div>`;
   $('#pj-f').innerHTML = `<button class="btn" type="button" data-open="${prev ? prev.id : ''}" ${prev ? '' : 'disabled'}>Projet précédent</button><button class="btn" type="button" data-open="${next ? next.id : ''}" ${next ? '' : 'disabled'}>Projet suivant</button>`;
-  const imgs = p.images.map((im,k) => ({src: imgP(p, k), cap: t.caps[k]}));
-  $('#pj-b').querySelectorAll('[data-plb]').forEach(b => b.onclick = () => openLb(imgs, +b.dataset.plb));
+  const imgs = p.images.map((im,k) => ({src: imgP(p, k), cap: t.caps[k]})); let cur = 0;
+  $('#m-main').onclick = () => openLb(imgs, cur);
+  $('#pj-b').querySelectorAll('[data-mt]').forEach(b => b.onclick = () => { cur = +b.dataset.mt; $('#m-img').src = imgs[cur].src; $('#m-img').alt = imgs[cur].cap; $('#m-cap').textContent = imgs[cur].cap; $('#pj-b').querySelectorAll('[data-mt]').forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current','true'); });
   $('#pj-b').scrollTop = 0;
   if (!dlg.open) dlg.showModal(); else $('#pj-x').focus();
 }
@@ -624,13 +705,28 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener('close', () => { if (location.hash.slice(1) in PB) history.replaceState(null, '', '#projets'); if (opener && document.body.contains(opener)) opener.focus(); opener = null; });
 document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o && !o.disabled && o.dataset.open) openProject(o.dataset.open); });
 
-/* section courante */
-const links = [...document.querySelectorAll('.nav a')];
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
-['experience','shadowstats','projets','parcours','contact'].forEach(id => io.observe(document.getElementById(id)));
-
-const h = location.hash.slice(1); if (h in PB) openProject(h, false);
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k in PB) openProject(k, false); });
+/* pages */
+const links = [...document.querySelectorAll('.nav a[data-nav]')];
+const PAGES = {'':'accueil', accueil:'accueil', top:'accueil', alternance:'alternance', experience:'alternance', entrepreneuriat:'entrepreneuriat', shadowstats:'entrepreneuriat', projets:'projets', formation:'formation', parcours:'formation'};
+const TITLES = {accueil:'Muhamed Silic, Data & Business Intelligence', alternance:'Alternance chez Deliver Up, Muhamed Silic', entrepreneuriat:'ShadowStats, Muhamed Silic', projets:'Projets de formation, Muhamed Silic', formation:'Formation, Muhamed Silic'};
+let curPage = null;
+function show(page, focus){
+  if (page !== curPage){
+    document.querySelectorAll('[data-page]').forEach(s => s.hidden = s.dataset.page !== page);
+    links.forEach(a => a.setAttribute('aria-current', a.dataset.nav === page ? 'page' : 'false'));
+    document.title = TITLES[page]; curPage = page;
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }
+  if (focus){ const h = document.querySelector(`[data-page="${page}"] h1, [data-page="${page}"] h2`); if (h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll: true}); } }
+}
+function route(initial){
+  const k = decodeURIComponent(location.hash.slice(1));
+  if (k in PB){ show('projets'); openProject(k, false); return; }
+  if (k === 'contact'){ if (!curPage) show('accueil'); document.getElementById('contact').scrollIntoView(); return; }
+  show(PAGES[k] || 'accueil', !initial);
+}
+route(true);
+addEventListener('hashchange', () => route(false));
 }
 </script>
 </body>
